@@ -61,11 +61,11 @@ def init_db():
     cur.execute("SELECT COUNT(*) as cnt FROM students")
     if cur.fetchone()["cnt"] == 0:
         sample_students = [
-            ("1AP25IS001", "Aarav Sharma", "3rd Sem ISE", 84, 78, 90, 72, 88),
-            ("1AP25IS014", "Diya Nair", "3rd Sem ISE", 92, 85, 48, 80, 76),
-            ("1AP25IS027", "Rohan Kulkarni", "3rd Sem ISE", 68, 74, 81, 65, 70),
+            ("1AP25IS001", "Abhishek", "3rd Sem ISE", 84, 78, 90, 72, 88),
+            ("1AP25IS016", "Preetham M P", "3rd Sem ISE", 76, 82, 85, 79, 81),
+            ("1AP25IS017", "Preetham P", "3rd Sem ISE", 88, 84, 79, 86, 90),
+            ("1AP25IS027", "Vismay", "3rd Sem ISE", 91, 89, 94, 86, 92),
             ("1AP25IS042", "Sneha Hegde", "3rd Sem ISE", 55, 62, 59, 71, 64),
-            ("1AP25IS058", "Vismay", "3rd Sem ISE", 91, 89, 94, 86, 92),
         ]
         now = datetime.now().strftime("%Y-%m-%d %H:%M")
         cur.executemany(
