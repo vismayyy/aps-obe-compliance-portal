@@ -1,4 +1,4 @@
-# APS College of Engineering — OBE & Academic Compliance Portal
+# APS College of Engineering — OBE & CIA Assessment Portal
 
 Full-stack web application built for **Department of Information Science & Engineering, APS College of Engineering (VTU — BCS302: Digital Design & Computer Organization)**.
 
@@ -8,13 +8,8 @@ Full-stack web application built for **Department of Information Science & Engin
 | **Vismay** | `1AP25IS027` | Full-Stack Architecture, FastAPI Backend, SQLite Database & GitHub Integration |
 | **Abhishek** | `1AP25IS001` | OBE Attainment Logic, CO1–CO5 `Yes ✓` Threshold Verification & UI Testing |
 | **Preetham P** | `1AP25IS017` | BCS302 Syllabus Question Bank Curation, Bloom's Taxonomy Mapping (`L2`–`L6`) & Answer Keys |
-| **Preetham M P** | `1AP25IS016` | 3-Gram Plagiarism Algorithm Benchmarking, Sample Lab Datasets & Documentation |
+| **Preetham M P** | `1AP25IS016` | Official APSCE CIA Question Paper Pattern Design, Print Layout & Documentation |
 
 ## Features
-1. **OBE & CO1–CO5 Attainment Tracker:** Tracks student USNs across CO1–CO5 and automatically displays a `Yes ✓` completion badge when all 5 Course Outcomes meet the target threshold, plus NBA/NAAC CSV export.
-2. **Bloom's Taxonomy Question Paper Generator:** Generates randomized DDCO question papers tagged by Course Outcome (`CO1`–`CO5`) and Bloom's level (`L2`–`L6`) with a toggleable Answer Key.
-3. **Lab Assignment Plagiarism & AI-Writing Checker:** Cross-checks lab reports against stored classmate submissions using 3-gram Jaccard similarity and AI-writing heuristics.
-
-## Tech Stack
-- **Backend:** Python, FastAPI, Uvicorn, SQLite
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript (REST API integration)
+1. **CO1–CO5 Attainment Matrix:** Tracks student USNs across CO1–CO5 with full Edit/Delete support, dynamically evaluates target attainment thresholds with `Yes ✓ (All 5 COs)` verification badges, and exports NBA/NAAC CSV reports.
+2. **APSCE Official CIA Question Paper Generator (RBT):** Generates 50-mark Continuous Internal Assessment question papers matching APS College of Engineering's official header, crest logo, USN box, OR-choice structure (`Q1/Q2`, `Q3/Q4`, `Q5/Q6`), CO & RBT mapping, and one-click Print / Save Official PDF.
