@@ -3,595 +3,856 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APS College of Engineering | OBE & Academic Compliance Portal</title>
+  <title>APS College of Engineering | OBE & CIA Exam Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1e3a8a;
-      --primary-light: #2563eb;
-      --bg: #f1f5f9;
+      --sidebar-bg: #111827;
+      --sidebar-hover: #1f2937;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --gold: #d97706;
+      --canvas: #f5f5f0;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success-bg: #dcfce7;
-      --success-text: #15803d;
-      --danger-bg: #fee2e2;
-      --danger-text: #b91c1c;
+      --border: #e5e5df;
+      --text: #1c1917;
+      --muted: #57534e;
     }
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
 
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 18px 32px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--canvas);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Vertical Command Sidebar */
+    .sidebar {
+      width: 270px;
+      background: var(--sidebar-bg);
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 18px;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      border-right: 1px solid #1f2937;
+    }
+    .brand {
+      border-bottom: 1px solid #374151;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+    }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      color: #5eead4;
+      text-transform: uppercase;
+    }
+    .brand h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-top: 6px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .brand p {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .nav-group { display: flex; flex-direction: column; gap: 8px; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #d1d5db;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-btn.active {
+      background: rgba(15, 118, 110, 0.25);
+      border-color: #14b8a6;
+      color: #5eead4;
+      font-weight: 600;
+    }
+    .nav-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: #1f2937;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #9ca3af;
+    }
+    .nav-btn.active .nav-num { background: #0f766e; color: #fff; }
+
+    .sidebar-footer {
+      border-top: 1px solid #374151;
+      padding-top: 16px;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #064e3b;
+      color: #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      margin-bottom: 10px;
+    }
+
+    /* Main Workspace */
+    .main {
+      margin-left: 270px;
+      flex: 1;
+      padding: 28px 36px;
+      max-width: 1240px;
+    }
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    }
-    .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.3px; }
-    .brand p { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
-    .badge-course {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    nav {
-      background: #fff;
-      padding: 0 32px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
     }
-    .tab-btn {
-      background: none;
-      border: none;
-      padding: 14px 20px;
-      font-size: 0.95rem;
+    .topbar h2 { font-size: 1.35rem; font-weight: 700; }
+    .topbar .course-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 6px 12px;
+      border-radius: 6px;
       font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      transition: all 0.2s;
     }
-    .tab-btn.active { color: var(--primary-light); border-bottom-color: var(--primary-light); }
 
-    .container { max-width: 1280px; margin: 24px auto; padding: 0 20px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-      margin-bottom: 20px;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
-    .stat-title { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .stat-value { font-size: 1.8rem; font-weight: 800; margin-top: 6px; color: var(--primary); }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 14px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-      align-items: end;
-    }
-    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+    /* Forms & Buttons */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grid-7 { display: grid; grid-template-columns: 1.2fr 1.4fr repeat(5, 0.7fr); gap: 10px; align-items: end; }
+    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    button.btn-primary {
-      background: var(--primary-light);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.btn-primary:hover { background: var(--primary); }
-    button.btn-outline {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.btn-del {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      padding: 5px 10px;
+      padding: 9px 11px;
+      border: 1px solid #d6d3d1;
       border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fafaf9;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
       font-weight: 600;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #f8fafc; font-weight: 700; color: #334155; }
-    .pill-yes {
+      font-size: 0.86rem;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      background: var(--success-bg);
-      color: var(--success-text);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      gap: 8px;
     }
-    .pill-no {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
-    .co-pass { color: #15803d; font-weight: 700; }
-    .co-fail { color: #dc2626; font-weight: 700; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0d9488; }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-dark:hover { background: #374151; }
+    .btn-outline { background: #fff; border: 1px solid #d6d3d1; color: var(--text); }
+    .btn-outline:hover { background: #f5f5f4; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
-    .bar-row { margin-bottom: 12px; }
-    .bar-label { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
-    .bar-bg { background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; }
-    .bar-fill { background: var(--primary-light); height: 100%; transition: width 0.3s ease; }
-
-    .q-box {
+    /* KPI Strip */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+    .kpi {
+      background: var(--card);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
       border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #f8fafc;
+      padding: 16px;
     }
-    .ans-box {
-      margin-top: 8px;
-      padding: 8px 12px;
-      background: #ecfdf5;
-      border-left: 3px solid #10b981;
-      font-size: 0.85rem;
-      display: none;
+    .kpi-label { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
+
+    /* Data Table */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    table.data-table th {
+      text-align: left; padding: 10px 12px; background: #f5f5f4;
+      border-bottom: 2px solid var(--border); font-size: 0.78rem; text-transform: uppercase; color: var(--muted);
     }
-    .show-ans .ans-box { display: block; }
+    table.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    .badge-yes {
+      background: #dcfce7; color: #166534; padding: 4px 10px;
+      border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+    }
+    .badge-no {
+      background: #fee2e2; color: #991b1b; padding: 4px 10px;
+      border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+    }
+
+    /* ============================================================
+       OFFICIAL APS COLLEGE OF ENGINEERING CIA EXAM PAPER SHEET
+       ============================================================ */
+    .paper-wrapper {
+      background: #e7e5e4;
+      padding: 28px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .a4-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 860px;
+      padding: 34px 38px;
+      border: 1.5px solid #000;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      color: #000;
+      font-family: 'Times New Roman', Times, serif;
+    }
+    .usn-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    .usn-table {
+      border-collapse: collapse;
+      font-family: Arial, sans-serif;
+      font-size: 0.78rem;
+      font-weight: bold;
+    }
+    .usn-table td {
+      border: 1.2px solid #000;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+    }
+    .usn-table td.usn-label {
+      width: auto;
+      padding: 0 8px;
+      background: #f3f4f6;
+    }
+    .college-header {
+      text-align: center;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+    .college-header h1 {
+      font-size: 1.38rem;
+      letter-spacing: 0.5px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+    .college-header .sub {
+      font-size: 0.76rem;
+      line-height: 1.35;
+    }
+    .college-header .dept {
+      font-size: 1.02rem;
+      font-weight: bold;
+      margin-top: 4px;
+      font-family: Arial, sans-serif;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+    .meta-table td {
+      padding: 3px 4px;
+      vertical-align: top;
+    }
+    .cia-banner {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+      text-decoration: underline;
+      margin: 4px 0;
+    }
+    .note-bar {
+      text-align: center;
+      font-weight: bold;
+      font-style: italic;
+      font-size: 0.9rem;
+      border-top: 1.5px solid #000;
+      border-bottom: 1.5px solid #000;
+      padding: 5px 0;
+      margin-bottom: 10px;
+    }
+    .cia-qtable {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .cia-qtable th {
+      border: 1.2px solid #000;
+      padding: 6px 8px;
+      text-align: center;
+      font-weight: bold;
+      background: #f9fafb;
+    }
+    .cia-qtable td {
+      border: 1.2px solid #000;
+      padding: 7px 9px;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .cia-qtable td.center {
+      text-align: center;
+      font-weight: bold;
+    }
+    .or-row td {
+      text-align: center;
+      font-weight: bold;
+      padding: 4px;
+      background: #f3f4f6;
+      letter-spacing: 1px;
+    }
+    .answer-box {
+      margin-top: 16px;
+      border-top: 2px dashed #444;
+      padding-top: 12px;
+      font-family: Arial, sans-serif;
+      font-size: 0.84rem;
+    }
+
+    /* ============================================================
+       PRINT STYLESHEET: PRINTS ONLY THE CLEAN A4 EXAM PAPER
+       ============================================================ */
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .sidebar, .topbar, .no-print, footer { display: none !important; }
+      .main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+      .paper-wrapper { background: #fff !important; padding: 0 !important; }
+      .a4-sheet {
+        box-shadow: none !important;
+        border: 1.5px solid #000 !important;
+        padding: 14px 18px !important;
+        max-width: 100% !important;
+      }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <h1>APS COLLEGE OF ENGINEERING</h1>
-    <p>Department of Information Science & Engineering • OBE & Academic Compliance System</p>
-  </div>
-  <div class="badge-course">VTU Course: BCS302 — Digital Design & Computer Organization</div>
-</header>
-
-<nav>
-  <button class="tab-btn active" onclick="switchTab('obe', this)">1. CO1–CO5 Attainment & Matrix</button>
-  <button class="tab-btn" onclick="switchTab('quiz', this)">2. Bloom's Question Paper Generator</button>
-  <button class="tab-btn" onclick="switchTab('plag', this)">3. Lab Assignment Plagiarism & AI Checker</button>
-</nav>
-
-<div class="container">
-
-  <div id="tab-obe" class="panel active">
-    <div class="grid-4">
-      <div class="card">
-        <div class="stat-title">Total Enrolled Students</div>
-        <div class="stat-value" id="stat-total">0</div>
+  <!-- LEFT COMMAND SIDEBAR -->
+  <aside class="sidebar no-print">
+    <div>
+      <div class="brand">
+        <div class="brand-tag">VTU • NBA / NAAC Suite</div>
+        <h1>APS College of Engineering</h1>
+        <p>Dept. of Information Science &amp; Engg.</p>
       </div>
-      <div class="card">
-        <div class="stat-title">All CO1–CO5 Completed (Yes ✓)</div>
-        <div class="stat-value" style="color:#15803d;" id="stat-passed">0</div>
-      </div>
-      <div class="card">
-        <div class="stat-title">Target CO Threshold (%)</div>
-        <input type="number" id="threshold-input" value="60" min="1" max="100" onchange="loadStudents()" style="margin-top:6px; font-weight:700;" />
-      </div>
-      <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
-        <button class="btn-outline" onclick="exportCSV()">⬇ Export NBA/NAAC CSV</button>
+
+      <div class="nav-group">
+        <button class="nav-btn active" onclick="switchTab('blooms', this)">
+          <span class="nav-num">01</span> CIA Question Paper (RBT)
+        </button>
+        <button class="nav-btn" onclick="switchTab('obe', this)">
+          <span class="nav-num">02</span> CO1–CO5 Attainment Matrix
+        </button>
+        <button class="nav-btn" onclick="switchTab('plag', this)">
+          <span class="nav-num">03</span> Lab Plagiarism &amp; AI Check
+        </button>
       </div>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:0;">Faculty Entry: Add / Update Student USN & CO Marks</h3>
-      <form class="form-grid" onsubmit="saveStudent(event)">
-        <div>
-          <label>Student USN *</label>
-          <input type="text" id="usn" placeholder="e.g. 1AP25IS058" required />
+    <div class="sidebar-footer">
+      <div class="status-pill">● FastAPI + SQLite Live</div>
+      <div><strong>Project Team (3rd Sem ISE):</strong></div>
+      <div>• Vismay (1AP25IS027)</div>
+      <div>• Abhishek (1AP25IS001)</div>
+      <div>• Preetham P (1AP25IS017)</div>
+      <div>• Preetham M P (1AP25IS016)</div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main">
+    <div class="topbar no-print">
+      <div>
+        <h2 id="pageTitle">APSCE Official CIA Question Paper Generator</h2>
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
+          Automated Bloom's Taxonomy (RBT) &amp; Course Outcome (CO) Assessment Builder
         </div>
-        <div>
-          <label>Student Name *</label>
-          <input type="text" id="name" placeholder="e.g. Vismay" required />
-        </div>
-        <div>
-          <label>CO1 (%)</label>
-          <input type="number" id="co1" min="0" max="100" step="0.1" required />
-        </div>
-        <div>
-          <label>CO2 (%)</label>
-          <input type="number" id="co2" min="0" max="100" step="0.1" required />
-        </div>
-        <div>
-          <label>CO3 (%)</label>
-          <input type="number" id="co3" min="0" max="100" step="0.1" required />
-        </div>
-        <div>
-          <label>CO4 (%)</label>
-          <input type="number" id="co4" min="0" max="100" step="0.1" required />
-        </div>
-        <div>
-          <label>CO5 (%)</label>
-          <input type="number" id="co5" min="0" max="100" step="0.1" required />
-        </div>
-        <div>
-          <button type="submit" class="btn-primary" style="width:100%;">Save to Database</button>
-        </div>
-      </form>
+      </div>
+      <div class="course-chip">VTU Course: BCS302 (DDCO)</div>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:0;">Student CO1–CO5 Completion Status (APS College ISE)</h3>
-      <div class="table-wrap">
-        <table>
+    <!-- ============================================================
+         TAB 1: APSCE OFFICIAL CIA QUESTION PAPER GENERATOR
+         ============================================================ -->
+    <section id="tab-blooms" class="panel active">
+      <div class="card no-print">
+        <h3>
+          <span>Exam Header &amp; Pattern Configuration</span>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" onclick="toggleAnswers()">Show / Hide Answer Key</button>
+            <button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save Official PDF</button>
+          </div>
+        </h3>
+
+        <div class="grid-4">
+          <div>
+            <label>Department</label>
+            <select id="ciaDept" onchange="renderPaper()">
+              <option value="Department of Information Science & Engineering">Department of Information Science &amp; Engineering</option>
+              <option value="Department of Computer Science & Engineering">Department of Computer Science &amp; Engineering</option>
+              <option value="Department of Mathematics">Department of Mathematics</option>
+            </select>
+          </div>
+          <div>
+            <label>Course Name &amp; Code</label>
+            <input id="ciaCourse" value="Digital Design and Computer Organization (BCS302)" oninput="renderPaper()" />
+          </div>
+          <div>
+            <label>Assessment Type</label>
+            <select id="ciaType" onchange="renderPaper()">
+              <option value="Continuous Internal Assessment - I">Continuous Internal Assessment - I</option>
+              <option value="Continuous Internal Assessment - II">Continuous Internal Assessment - II</option>
+              <option value="Continuous Internal Assessment - III">Continuous Internal Assessment - III</option>
+            </select>
+          </div>
+          <div>
+            <label>Subject Handled By (Faculty)</label>
+            <input id="ciaFaculty" value="Prof. Faculty Mentor, Dept. of ISE" oninput="renderPaper()" />
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div>
+            <label>Exam Date</label>
+            <input id="ciaDate" value="09-12-2026" oninput="renderPaper()" />
+          </div>
+          <div>
+            <label>Semester</label>
+            <input id="ciaSem" value="III" oninput="renderPaper()" />
+          </div>
+          <div>
+            <label>Time &amp; Duration</label>
+            <input id="ciaTime" value="9:30am to 11:00am (90 Mins)" oninput="renderPaper()" />
+          </div>
+          <div>
+            <label>Syllabus Topic / Keyword Injection (Optional)</label>
+            <input id="ciaKeyword" placeholder="e.g. K-Map, Flip-Flops, Pipelining" />
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:6px;">
+          <button class="btn btn-primary" onclick="generateOfficialPaper()">⚡ Randomize &amp; Generate 50-Mark CIA Paper</button>
+          <span style="font-size:0.8rem; color:var(--muted);">
+            Pattern: <strong>Q1 or Q2</strong> (20M) &bull; <strong>Q3 or Q4</strong> (20M) &bull; <strong>Q5 or Q6</strong> (10M) = <strong>50 Marks</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- A4 PRINTABLE EXAM SHEET -->
+      <div class="paper-wrapper">
+        <div class="a4-sheet" id="a4Sheet">
+          <!-- Top Right 10-Digit USN Box -->
+          <div class="usn-row">
+            <table class="usn-table">
+              <tr>
+                <td class="usn-label">USN</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- Official College Header -->
+          <div class="college-header">
+            <h1>APS COLLEGE OF ENGINEERING</h1>
+            <div class="sub">
+              Affiliated to VTU, Belagavi, Approved by AICTE, New Delhi, Accredited by NAAC &amp; NBA (ECE, CSE)<br/>
+              Anantha Gnana Gangothri Campus, Somanahalli, Kanakapura Road, Bengaluru - 560116
+            </div>
+            <div class="dept" id="outDept">Department of Information Science &amp; Engineering</div>
+          </div>
+
+          <!-- Metadata Grid -->
+          <table class="meta-table">
+            <tr>
+              <td style="width:65%;"><strong>Course Name and Code:</strong> <span id="outCourse">Digital Design and Computer Organization (BCS302)</span></td>
+              <td style="width:35%; text-align:right;"><strong>Semester:</strong> <span id="outSem">III</span></td>
+            </tr>
+            <tr>
+              <td><strong>Date:</strong> <span id="outDate">09-12-2026</span></td>
+              <td style="text-align:right;"><strong>Time:</strong> <span id="outTimeOnly">9:30am to 11:00am</span></td>
+            </tr>
+            <tr>
+              <td><strong>Subject handled:</strong> <span id="outFaculty">Prof. Faculty Mentor, Dept. of ISE</span></td>
+              <td style="text-align:right;"><strong>Duration:</strong> <span id="outDuration">90 Minutes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Max. Marks: 50</strong></td>
+              <td></td>
+            </tr>
+          </table>
+
+          <div class="cia-banner" id="outType">Continuous Internal Assessment - I</div>
+          <div class="note-bar">Note: Answer Q No 1 or 2, Q No 3 or 4, and Q No 5 or 6</div>
+
+          <!-- 5-Column Question Table matching APSCE Format -->
+          <table class="cia-qtable">
+            <thead>
+              <tr>
+                <th style="width:8%;">Q.<br/>No.</th>
+                <th style="width:70%;">Questions</th>
+                <th style="width:8%;">Marks</th>
+                <th style="width:7%;">CO</th>
+                <th style="width:7%;">RBT<br/>Level</th>
+              </tr>
+            </thead>
+            <tbody id="ciaQuestionBody"></tbody>
+          </table>
+
+          <!-- Toggleable Faculty Answer Key -->
+          <div class="answer-box" id="answerKeyBox" style="display:none;">
+            <strong>FACULTY EVALUATION SCHEME &amp; ANSWER KEY (CONFIDENTIAL):</strong>
+            <div id="answerKeyList" style="margin-top:6px; line-height:1.5;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: CO1-CO5 ATTAINMENT TRACKER (CONNECTED TO FASTAPI)
+         ============================================================ -->
+    <section id="tab-obe" class="panel">
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Enrolled Students</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">All CO1–CO5 Cleared (Yes ✓)</div>
+          <div class="kpi-val" id="kpiPassed" style="color:#0f766e;">0 / 0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Target CO Threshold (%)</div>
+          <input type="number" id="thresholdInput" value="60" min="40" max="100" onchange="loadStudents()" style="margin-top:6px; font-weight:700;" />
+        </div>
+        <div class="kpi" style="display:flex; align-items:center; justify-content:center;">
+          <button class="btn btn-dark" onclick="exportCSV()">⬇ Export NBA/NAAC CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Faculty Entry: Add / Update Student USN &amp; CO Marks</h3>
+        <div class="grid-7">
+          <div><label>Student USN *</label><input id="inUsn" placeholder="1AP25IS027" /></div>
+          <div><label>Student Name *</label><input id="inName" placeholder="Vismay" /></div>
+          <div><label>CO1 %</label><input id="inCo1" type="number" min="0" max="100" value="85" /></div>
+          <div><label>CO2 %</label><input id="inCo2" type="number" min="0" max="100" value="82" /></div>
+          <div><label>CO3 %</label><input id="inCo3" type="number" min="0" max="100" value="88" /></div>
+          <div><label>CO4 %</label><input id="inCo4" type="number" min="0" max="100" value="80" /></div>
+          <div><label>CO5 %</label><input id="inCo5" type="number" min="0" max="100" value="90" /></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="saveStudent()">Save Record to SQLite</button>
+      </div>
+
+      <div class="card">
+        <h3>Student CO1–CO5 Verification Table</h3>
+        <table class="data-table">
           <thead>
             <tr>
-              <th>USN</th>
-              <th>Student Name</th>
-              <th>CO1</th>
-              <th>CO2</th>
-              <th>CO3</th>
-              <th>CO4</th>
-              <th>CO5</th>
-              <th>Avg %</th>
-              <th>All CO1–CO5 Completed?</th>
-              <th>Action</th>
+              <th>USN</th><th>Name</th><th>CO1</th><th>CO2</th><th>CO3</th><th>CO4</th><th>CO5</th><th>Avg</th><th>All CO1–CO5 Completed?</th><th>Action</th>
             </tr>
           </thead>
-          <tbody id="student-tbody"></tbody>
+          <tbody id="studentTableBody"></tbody>
         </table>
       </div>
-    </div>
+    </section>
 
-    <div class="card">
-      <h3 style="margin-top:0;">Course Outcome (CO) Attainment Summary (NBA Accreditation)</h3>
-      <div id="co-bars"></div>
-    </div>
-  </div>
-
-  <div id="tab-quiz" class="panel">
-    <div class="card">
-      <h3 style="margin-top:0;">VTU Bloom's Taxonomy Question Paper Generator (BCS302)</h3>
-      <div class="form-grid" style="margin-bottom:14px;">
-        <div>
-          <label>Select Course Outcomes (Hold Cmd for multiple)</label>
-          <select id="q-cos" multiple size="5">
-            <option value="CO1" selected>CO1 (Boolean Algebra & K-Maps)</option>
-            <option value="CO2" selected>CO2 (Combinational & Sequential Logic)</option>
-            <option value="CO3" selected>CO3 (Basic Computer Structure & Arithmetic)</option>
-            <option value="CO4" selected>CO4 (Memory Organization & Cache)</option>
-            <option value="CO5" selected>CO5 (Pipelining & Control Unit)</option>
-          </select>
+    <!-- ============================================================
+         TAB 3: PLAGIARISM & AI CHECKER (CONNECTED TO FASTAPI)
+         ============================================================ -->
+    <section id="tab-plag" class="panel">
+      <div class="card">
+        <h3>Lab Assignment Plagiarism &amp; AI-Writing Verification (3-Gram Engine)</h3>
+        <div class="grid-3">
+          <div><label>Student USN</label><input id="plagUsn" value="1AP25IS027" /></div>
+          <div><label>Student Name</label><input id="plagName" value="Vismay" /></div>
+          <div><label>Lab Experiment Title</label><input id="plagTitle" value="Exp 4: Full Adder & Subtractor Verilog Design" /></div>
         </div>
-        <div>
-          <label>Select Bloom's Levels</label>
-          <select id="q-bloom" multiple size="5">
-            <option value="L2" selected>L2 - Understand</option>
-            <option value="L3" selected>L3 - Apply</option>
-            <option value="L4" selected>L4 - Analyze</option>
-            <option value="L5" selected>L5 - Evaluate</option>
-            <option value="L6" selected>L6 - Create / Design</option>
-          </select>
-        </div>
-        <div>
-          <label>Number of Questions</label>
-          <input type="number" id="q-count" value="5" min="1" max="10" />
-          <label style="margin-top:10px;">Marks per Question</label>
-          <input type="number" id="q-marks" value="10" min="2" max="20" />
-        </div>
-        <div>
-          <label>Optional Syllabus / Lecture Keywords</label>
-          <textarea id="q-notes" rows="4" placeholder="Paste lecture notes or topics (e.g., Booth Algorithm, Ripple Carry Adder)..."></textarea>
-        </div>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-primary" onclick="generatePaper()">Generate Question Paper</button>
-        <button class="btn-outline" onclick="toggleAnswers()">Toggle Answer Key</button>
-        <button class="btn-outline" onclick="window.print()">🖨 Print / Save PDF</button>
-      </div>
-    </div>
-
-    <div class="card" id="paper-output" style="display:none;">
-      <div style="text-align:center; border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px;">
-        <h2 style="margin:0;">APS COLLEGE OF ENGINEERING, BENGALURU</h2>
-        <p style="margin:4px 0; font-weight:600;">Department of Information Science & Engineering — Internal Assessment (BCS302)</p>
-        <p style="margin:0; font-size:0.85rem; color:var(--muted);" id="paper-meta"></p>
-      </div>
-      <div id="questions-list"></div>
-    </div>
-  </div>
-
-  <div id="tab-plag" class="panel">
-    <div class="card">
-      <h3 style="margin-top:0;">DDCO Lab Report Plagiarism & AI-Writing Checker</h3>
-      <form onsubmit="submitAssignment(event)">
-        <div class="form-grid" style="margin-bottom:12px;">
-          <div>
-            <label>Student USN *</label>
-            <input type="text" id="sub-usn" placeholder="e.g. 1AP25IS058" required />
-          </div>
-          <div>
-            <label>Student Name *</label>
-            <input type="text" id="sub-name" placeholder="e.g. Vismay" required />
-          </div>
-          <div>
-            <label>Lab Experiment / Assignment Title *</label>
-            <input type="text" id="sub-title" placeholder="e.g. Exp 3: 4-Bit Ripple Carry Adder" required />
-          </div>
-        </div>
-        <label>Paste Lab Report / Verilog Explanation / Assignment Text *</label>
-        <textarea id="sub-content" rows="5" placeholder="Paste student assignment text here to cross-check against all APS classmate submissions..." required></textarea>
+        <label>Submission Text / Lab Observation</label>
+        <textarea id="plagText" rows="6" placeholder="Paste student lab report or Verilog explanation here..."></textarea>
         <div style="margin-top:12px; display:flex; gap:10px;">
-          <button type="submit" class="btn-primary">Run Cross-Check & Submit</button>
-          <button type="button" class="btn-outline" onclick="fillCopyTest()">Test Copy-Paste Sample</button>
+          <button class="btn btn-primary" onclick="runPlagiarismCheck()">Run 3-Gram &amp; AI Check</button>
+          <button class="btn btn-outline" onclick="fillSampleCopy()">Load Sample Copy-Paste Text</button>
         </div>
-      </form>
-      <div id="plag-result" style="margin-top:16px;"></div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0;">Stored Classmate Submissions Log (SQLite Database)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>USN</th>
-              <th>Name</th>
-              <th>Experiment</th>
-              <th>Peer Similarity</th>
-              <th>Matched Classmate</th>
-              <th>AI Writing Est.</th>
-              <th>Submitted At</th>
-            </tr>
-          </thead>
-          <tbody id="sub-tbody"></tbody>
-        </table>
+        <div id="plagResultBox" style="margin-top:16px;"></div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-</div>
-
-<script>
-  const API = "";
-  let currentStudents = [];
-
-  function switchTab(tabName, btn) {
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + tabName).classList.add('active');
-    btn.classList.add('active');
-    if (tabName === 'plag') loadSubmissions();
-  }
-
-  async function loadStudents() {
-    const threshold = document.getElementById('threshold-input').value || 60;
-    const res = await fetch(`${API}/api/students?threshold=${threshold}`);
-    const data = await res.json();
-    currentStudents = data.students;
-
-    document.getElementById('stat-total').textContent = data.total_students;
-    document.getElementById('stat-passed').textContent = `${data.full_co_completed_count} / ${data.total_students}`;
-
-    const tbody = document.getElementById('student-tbody');
-    tbody.innerHTML = '';
-
-    data.students.forEach(s => {
-      const tr = document.createElement('tr');
-      const statusBadge = s.all_co_completed
-        ? `<span class="pill-yes">Yes ✓ (All 5 COs)</span>`
-        : `<span class="pill-no">No ✗ (Pending: ${s.pending_cos.join(', ')})</span>`;
-
-      tr.innerHTML = `
-        <td><strong>${s.usn}</strong></td>
-        <td>${s.name}</td>
-        <td class="${s.co1 >= threshold ? 'co-pass' : 'co-fail'}">${s.co1}%</td>
-        <td class="${s.co2 >= threshold ? 'co-pass' : 'co-fail'}">${s.co2}%</td>
-        <td class="${s.co3 >= threshold ? 'co-pass' : 'co-fail'}">${s.co3}%</td>
-        <td class="${s.co4 >= threshold ? 'co-pass' : 'co-fail'}">${s.co4}%</td>
-        <td class="${s.co5 >= threshold ? 'co-pass' : 'co-fail'}">${s.co5}%</td>
-        <td><strong>${s.average}%</strong></td>
-        <td>${statusBadge}</td>
-        <td>
-          <button class="btn-outline" style="padding:4px 8px; font-size:0.8rem;" onclick='editStudent(${JSON.stringify(s)})'>Edit</button>
-          <button class="btn-del" onclick="deleteStudent('${s.usn}')">Delete</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-
-    const barsDiv = document.getElementById('co-bars');
-    barsDiv.innerHTML = '';
-    Object.entries(data.co_attainment_pct).forEach(([co, pct]) => {
-      const level = pct >= 70 ? 'Level 3 (High)' : pct >= 60 ? 'Level 2 (Moderate)' : 'Level 1 (Needs Action)';
-      barsDiv.innerHTML += `
-        <div class="bar-row">
-          <div class="bar-label"><span>${co} Attainment</span><span>${pct}% — ${level}</span></div>
-          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%;"></div></div>
-        </div>
-      `;
-    });
-  }
-
-  function editStudent(s) {
-    document.getElementById('usn').value = s.usn;
-    document.getElementById('name').value = s.name;
-    document.getElementById('co1').value = s.co1;
-    document.getElementById('co2').value = s.co2;
-    document.getElementById('co3').value = s.co3;
-    document.getElementById('co4').value = s.co4;
-    document.getElementById('co5').value = s.co5;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  async function saveStudent(e) {
-    e.preventDefault();
-    const payload = {
-      usn: document.getElementById('usn').value,
-      name: document.getElementById('name').value,
-      co1: parseFloat(document.getElementById('co1').value),
-      co2: parseFloat(document.getElementById('co2').value),
-      co3: parseFloat(document.getElementById('co3').value),
-      co4: parseFloat(document.getElementById('co4').value),
-      co5: parseFloat(document.getElementById('co5').value),
-    };
-    const res = await fetch(`${API}/api/students`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
-      e.target.reset();
-      loadStudents();
-    } else {
-      const err = await res.json();
-      alert(err.detail || 'Error saving student');
+  <script>
+    // Navigation Switcher
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+      const titles = {
+        blooms: 'APSCE Official CIA Question Paper Generator',
+        obe: 'OBE CO1–CO5 Attainment & Verification Matrix',
+        plag: 'Lab Assignment Plagiarism & AI-Writing Checker'
+      };
+      document.getElementById('pageTitle').textContent = titles[tab];
     }
-  }
 
-  async function deleteStudent(usn) {
-    if (!confirm(`Delete record for ${usn}?`)) return;
-    await fetch(`${API}/api/students/${usn}`, { method: 'DELETE' });
-    loadStudents();
-  }
+    // ============================================================
+    // BCS302 DDCO QUESTION BANK (MAPPED TO APSCE CIA 50M PATTERN)
+    // ============================================================
+    const questionBank = {
+      CO1: [
+        { q: "Simplify the Boolean function F(A,B,C,D) = Σm(0,1,2,5,8,9,10) + d(3,7,11) using Karnaugh Map and realize using basic gates.", m: 6, rbt: "L3", ans: "F = B'D' + B'C' + A'C'D; draw 2-level AND-OR logic." },
+        { q: "Explain Quine-McCluskey tabular minimization method and find minimal SOP for F(A,B,C,D) = Σm(1,3,5,7,9,11,13,15).", m: 7, rbt: "L3", ans: "Group minterms by 1s count, match prime implicants; minimal SOP F = D." },
+        { q: "Convert the given expression Y = (A + B)(B' + C)(A' + C') into canonical POS form and implement using NOR gates only.", m: 7, rbt: "L2", ans: "Expand missing literals using X·X'=0, apply De Morgan's theorem for NOR realization." },
+        { q: "Define Prime Implicant and Essential Prime Implicant. Minimize F(W,X,Y,Z) = Σm(0,2,4,5,6,7,8,10,13,15) using K-Map.", m: 6, rbt: "L2", ans: "PI: maximal group of 1s; EPI: covers at least one unique minterm. F = W'X + XZ + X'Z'." },
+        { q: "Design a 4-variable combinational circuit that outputs 1 when the binary input is a prime number (2, 3, 5, 7, 11, 13).", m: 7, rbt: "L4", ans: "F(A,B,C,D) = Σm(2,3,5,7,11,13) = A'B'C + A'BD + B'CD + BC'D." },
+        { q: "Demonstrate hazard-free combinational circuit design for F(A,B,C) = Σm(1,3,5,7) by adding redundant consensus terms.", m: 7, rbt: "L3", ans: "Identify static-1 hazard transition and add consensus prime implicant." }
+      ],
+      CO2: [
+        { q: "Design a 4-bit Carry Look-Ahead (CLA) Adder with neat logic diagram and derive carry generate (Gi) and propagate (Pi) equations.", m: 6, rbt: "L3", ans: "Gi = Ai·Bi, Pi = Ai ⊕ Bi, Ci+1 = Gi + Pi·Ci; eliminates ripple delay." },
+        { q: "Implement the Boolean function F(A,B,C,D) = Σm(0,1,3,4,8,9,15) using an 8:1 Multiplexer with A, B, C as select lines.", m: 7, rbt: "L3", ans: "Construct implementation table with D/D'/0/1 inputs for I0..I7." },
+        { q: "Differentiate between Decoder and Demultiplexer. Realize a Full Subtractor using a 3:8 Decoder and external NAND gates.", m: 7, rbt: "L2", ans: "Diff = Σm(1,2,4,7), Borrow = Σm(1,2,3,7); connect decoder outputs to NAND." },
+        { q: "Explain the working of a Master-Slave JK Flip-Flop with truth table and timing diagram. How does it eliminate race-around condition?", m: 6, rbt: "L2", ans: "Master triggers on CLK=1, Slave on CLK=0; prevents multiple toggling in one clock pulse." },
+        { q: "Design a synchronous Mod-6 Up Counter using JK Flip-Flops. Show state table, excitation table, and K-map simplification.", m: 7, rbt: "L4", ans: "States 000 to 101; derive JA, KA, JB, KB, JC, KC from JK excitation table." },
+        { q: "Construct a 4-bit Bidirectional Shift Register with parallel load capability and explain its four modes of operation.", m: 7, rbt: "L3", ans: "Mode select S1S0: 00 Hold, 01 Shift Right, 10 Shift Left, 11 Parallel Load." }
+      ],
+      CO3: [
+        { q: "Explain the basic operational concepts of a computer with a neat block diagram showing Processor, Memory, MAR, MDR, PC, and IR.", m: 5, rbt: "L2", ans: "Detail instruction fetch cycle: PC -> MAR -> Memory -> MDR -> IR -> ALU execution." },
+        { q: "Compare Big-Endian and Little-Endian byte addressing schemes with an example storing 32-bit word 0x12345678 at address 1000.", m: 5, rbt: "L2", ans: "Big-Endian stores MSB 12 at 1000; Little-Endian stores LSB 78 at 1000." },
+        { q: "Analyze different Addressing Modes (Immediate, Direct, Indirect, Index, Auto-increment) with assembly examples and effective address formulas.", m: 5, rbt: "L3", ans: "EA = Val, EA = Loc, EA = [Loc], EA = X + [Ri], EA = [Ri]; Ri <- Ri + d." },
+        { q: "Explain subroutine linkage using Link Register and Processor Stack. How are nested subroutine calls handled without losing return addresses?", m: 5, rbt: "L3", ans: "Push Link Register onto stack using SP before nested call; pop on return." }
+      ]
+    };
 
-  function exportCSV() {
-    let csv = "USN,Name,CO1,CO2,CO3,CO4,CO5,Average,All_CO_Completed\n";
-    currentStudents.forEach(s => {
-      csv += `${s.usn},"${s.name}",${s.co1},${s.co2},${s.co3},${s.co4},${s.co5},${s.average},${s.all_co_completed ? 'Yes' : 'No'}\n`;
-    });
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = "APS_College_BCS302_CO_Attainment.csv";
-    a.click();
-  }
+    let currentPaperData = [];
 
-  async function generatePaper() {
-    const cos = Array.from(document.getElementById('q-cos').selectedOptions).map(o => o.value);
-    const bloom_levels = Array.from(document.getElementById('q-bloom').selectedOptions).map(o => o.value);
-    const num_questions = parseInt(document.getElementById('q-count').value);
-    const marks_per_question = parseInt(document.getElementById('q-marks').value);
-    const syllabus_notes = document.getElementById('q-notes').value;
+    function pickRandom(arr, n) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, n);
+    }
 
-    const res = await fetch(`${API}/api/generate-paper`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cos, bloom_levels, num_questions, marks_per_question, syllabus_notes })
-    });
-    const data = await res.json();
+    function renderPaper() {
+      document.getElementById('outDept').textContent = document.getElementById('ciaDept').value;
+      document.getElementById('outCourse').textContent = document.getElementById('ciaCourse').value;
+      document.getElementById('outDate').textContent = document.getElementById('ciaDate').value;
+      document.getElementById('outFaculty').textContent = document.getElementById('ciaFaculty').value;
+      document.getElementById('outType').textContent = document.getElementById('ciaType').value;
+      document.getElementById('outSem').textContent = document.getElementById('ciaSem').value;
+      const timeFull = document.getElementById('ciaTime').value;
+      document.getElementById('outTimeOnly').textContent = timeFull.split('(')[0].trim();
+    }
 
-    document.getElementById('paper-output').style.display = 'block';
-    document.getElementById('paper-meta').textContent = `Maximum Marks: ${data.total_marks} • Each Question Carries ${data.marks_per_question} Marks`;
+    function generateOfficialPaper() {
+      renderPaper();
+      const kw = document.getElementById('ciaKeyword').value.trim();
+      const q1 = pickRandom(questionBank.CO1, 3);
+      const q2 = pickRandom(questionBank.CO1, 3);
+      const q3 = pickRandom(questionBank.CO2, 3);
+      const q4 = pickRandom(questionBank.CO2, 3);
+      const q5 = pickRandom(questionBank.CO3, 2);
+      const q6 = pickRandom(questionBank.CO3, 2);
 
-    const list = document.getElementById('questions-list');
-    list.innerHTML = '';
-    data.questions.forEach((item, idx) => {
-      list.innerHTML += `
-        <div class="q-box">
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-            <strong>Q${idx + 1}.</strong>
-            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);">[${item.co} | Bloom's ${item.bloom} | ${data.marks_per_question} Marks]</span>
-          </div>
-          <div>${item.q}</div>
-          <div class="ans-box"><strong>Answer Key:</strong> ${item.ans}</div>
+      if (kw) {
+        q1[0] = {
+          q: `Analyze and design a digital logic module incorporating ${kw} for BCS302 architectural requirements, showing truth table and optimized gate diagram.`,
+          m: 6, rbt: "L4", ans: `Define truth table for ${kw}, minimize boolean equations, and draw 2-level gate implementation.`
+        };
+      }
+
+      const blocks = [
+        { num: "1", items: q1, co: "CO1" },
+        { or: true },
+        { num: "2", items: q2, co: "CO1" },
+        { num: "3", items: q3, co: "CO2" },
+        { or: true },
+        { num: "4", items: q4, co: "CO2" },
+        { num: "5", items: q5, co: "CO3" },
+        { or: true },
+        { num: "6", items: q6, co: "CO3" }
+      ];
+
+      const tbody = document.getElementById('ciaQuestionBody');
+      const ansList = document.getElementById('answerKeyList');
+      tbody.innerHTML = "";
+      ansList.innerHTML = "";
+      currentPaperData = [];
+
+      const subs = ["a", "b", "c"];
+      blocks.forEach(b => {
+        if (b.or) {
+          tbody.innerHTML += `<tr class="or-row"><td colspan="5">OR</td></tr>`;
+          return;
+        }
+        b.items.forEach((item, idx) => {
+          const label = `${b.num} ${subs[idx]}`;
+          tbody.innerHTML += `
+            <tr>
+              <td class="center">${label}</td>
+              <td>${item.q}</td>
+              <td class="center">${item.m}</td>
+              <td class="center">${b.co}</td>
+              <td class="center">${item.rbt}</td>
+            </tr>
+          `;
+          ansList.innerHTML += `<div><strong>Q${label} (${b.co}, ${item.rbt}, ${item.m}M):</strong> ${item.ans}</div>`;
+        });
+      });
+    }
+
+    function toggleAnswers() {
+      const box = document.getElementById('answerKeyBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // ============================================================
+    // BACKEND API CONNECTIONS (CO1-CO5 & PLAGIARISM)
+    // ============================================================
+    async function loadStudents() {
+      const threshold = Number(document.getElementById('thresholdInput').value || 60);
+      const res = await fetch(`/api/students?threshold=${threshold}`);
+      const data = await res.json();
+      const tbody = document.getElementById('studentTableBody');
+      tbody.innerHTML = "";
+      let passed = 0;
+
+      data.students.forEach(s => {
+        if (s.all_completed) passed++;
+        const badge = s.all_completed
+          ? `<span class="badge-yes">Yes ✓ (All 5 COs)</span>`
+          : `<span class="badge-no">No ✗ (Pending: ${s.pending_cos.join(', ')})</span>`;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${s.usn}</strong></td>
+            <td>${s.name}</td>
+            <td>${s.co1}%</td><td>${s.co2}%</td><td>${s.co3}%</td><td>${s.co4}%</td><td>${s.co5}%</td>
+            <td><strong>${s.average}%</strong></td>
+            <td>${badge}</td>
+            <td><button class="btn btn-outline btn-sm" onclick="deleteStudent('${s.usn}')">Delete</button></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById('kpiTotal').textContent = data.students.length;
+      document.getElementById('kpiPassed').textContent = `${passed} / ${data.students.length}`;
+    }
+
+    async function saveStudent() {
+      const payload = {
+        usn: document.getElementById('inUsn').value.trim().toUpperCase(),
+        name: document.getElementById('inName').value.trim(),
+        semester: "3rd Sem ISE",
+        co1: Number(document.getElementById('inCo1').value),
+        co2: Number(document.getElementById('inCo2').value),
+        co3: Number(document.getElementById('inCo3').value),
+        co4: Number(document.getElementById('inCo4').value),
+        co5: Number(document.getElementById('inCo5').value)
+      };
+      if (!payload.usn || !payload.name) return alert("Enter both Student USN and Name.");
+      await fetch('/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      loadStudents();
+    }
+
+    async function deleteStudent(usn) {
+      await fetch(`/api/students/${usn}`, { method: 'DELETE' });
+      loadStudents();
+    }
+
+    function exportCSV() {
+      const threshold = Number(document.getElementById('thresholdInput').value || 60);
+      window.location.href = `/api/export-csv?threshold=${threshold}`;
+    }
+
+    function fillSampleCopy() {
+      document.getElementById('plagText').value =
+        "A full adder is a combinational digital circuit that performs addition of three binary bits: two significant bits A and B, and a carry-in bit Cin. Furthermore, it produces two outputs namely Sum and Carry-out. In conclusion, the Boolean expression for Sum is A XOR B XOR Cin.";
+    }
+
+    async function runPlagiarismCheck() {
+      const payload = {
+        usn: document.getElementById('plagUsn').value,
+        student_name: document.getElementById('plagName').value,
+        assignment_title: document.getElementById('plagTitle').value,
+        content: document.getElementById('plagText').value
+      };
+      const res = await fetch('/api/plagiarism-check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById('plagResultBox').innerHTML = `
+        <div style="padding:14px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1;">
+          <strong>Status: ${data.status}</strong><br/>
+          Similarity Score: <strong>${data.similarity_percent}%</strong> (Matched with: ${data.matched_with}) &bull;
+          AI-Writing Probability: <strong>${data.ai_score_percent}%</strong>
         </div>
       `;
-    });
-  }
+    }
 
-  function toggleAnswers() {
-    document.getElementById('questions-list').classList.toggle('show-ans');
-  }
-
-  function fillCopyTest() {
-    document.getElementById('sub-usn').value = "1AP25IS099";
-    document.getElementById('sub-name').value = "Test Student";
-    document.getElementById('sub-title').value = "Exp 3: 4-Bit Ripple Carry Adder";
-    document.getElementById('sub-content').value = "A full adder adds three single-bit binary numbers A, B, and Cin to produce Sum and Carry out. Cascading four full adders creates a 4-bit ripple carry adder where the carry output of each stage propagates to the next stage.";
-  }
-
-  async function submitAssignment(e) {
-    e.preventDefault();
-    const payload = {
-      usn: document.getElementById('sub-usn').value,
-      student_name: document.getElementById('sub-name').value,
-      experiment_title: document.getElementById('sub-title').value,
-      content: document.getElementById('sub-content').value
-    };
-    const res = await fetch(`${API}/api/check-submission`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-
-    const color = data.verdict.includes('Flagged') ? '#b91c1c' : '#15803d';
-    document.getElementById('plag-result').innerHTML = `
-      <div style="padding:14px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1;">
-        <strong style="color:${color}; font-size:1rem;">Result: ${data.verdict}</strong><br/>
-        <span>Peer Similarity: <strong>${data.plagiarism_score}%</strong> (Matched: ${data.matched_usn})</span> |
-        <span>Estimated AI Writing: <strong>${data.ai_score}%</strong></span>
-      </div>
-    `;
-    loadSubmissions();
-  }
-
-  async function loadSubmissions() {
-    const res = await fetch(`${API}/api/submissions`);
-    const rows = await res.json();
-    const tbody = document.getElementById('sub-tbody');
-    tbody.innerHTML = '';
-    rows.forEach(r => {
-      tbody.innerHTML += `
-        <tr>
-          <td><strong>${r.usn}</strong></td>
-          <td>${r.student_name}</td>
-          <td>${r.experiment_title}</td>
-          <td class="${r.plagiarism_score >= 35 ? 'co-fail' : 'co-pass'}">${r.plagiarism_score}%</td>
-          <td>${r.matched_usn}</td>
-          <td>${r.ai_score}%</td>
-          <td>${r.submitted_at}</td>
-        </tr>
-      `;
-    });
-  }
-
-  loadStudents();
-</script>
-
-<footer style="background:#0f172a; color:#cbd5e1; text-align:center; padding:18px 20px; margin-top:40px; font-size:0.85rem; border-top:3px solid #2563eb;">
-  <strong style="color:#ffffff;">APS College of Engineering — Department of Information Science &amp; Engineering (VTU BCS302)</strong><br/>
-  Developed by: <strong>Vismay</strong> (1AP25IS027) &bull; <strong>Abhishek</strong> (1AP25IS001) &bull; <strong>Preetham P</strong> (1AP25IS017) &bull; <strong>Preetham M P</strong> (1AP25IS016)
-</footer>
+    // Initialize on load
+    generateOfficialPaper();
+    loadStudents();
+  </script>
 </body>
-
 </html>
