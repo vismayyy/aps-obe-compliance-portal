@@ -368,3 +368,12 @@ def check_and_save_submission(sub: SubmissionIn):
         "ai_score": ai_score,
         "verdict": "Flagged for Review" if (max_sim >= 35 or ai_score >= 65) else "Original Submission",
     }
+
+
+@app.get("/aps_crest.jpeg")
+def get_crest():
+    return FileResponse("aps_crest.jpeg") if os.path.exists("aps_crest.jpeg") else {"error": "not found"}
+
+@app.get("/aps_founder.jpeg")
+def get_founder():
+    return FileResponse("aps_founder.jpeg") if os.path.exists("aps_founder.jpeg") else {"error": "not found"}

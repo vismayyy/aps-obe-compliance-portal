@@ -57,21 +57,110 @@
     table.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
     .badge-yes { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.78rem; }
     .badge-no { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.78rem; }
+
+    /* VTU 2025 Scheme Syllabus Module Selector Box */
+    .syllabus-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .syllabus-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f766e;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .mod-card {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      line-height: 1.35;
+      transition: all 0.15s;
+    }
+    .mod-card.selected {
+      border-color: #0f766e;
+      background: #ccfbf1;
+    }
+    .mod-card input { width: auto; margin-right: 5px; }
+
+    /* ============================================================
+       EXACT APS COLLEGE OF ENGINEERING CIA EXAM SHEET LAYOUT
+       ============================================================ */
     .paper-wrapper { background: #e7e5e4; padding: 28px; border-radius: 10px; display: flex; justify-content: center; }
-    .a4-sheet { background: #ffffff; width: 100%; max-width: 860px; padding: 30px 36px; border: 1.5px solid #000; box-shadow: 0 10px 25px rgba(0,0,0,0.12); color: #000; font-family: 'Times New Roman', Times, serif; }
-    .usn-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .a4-sheet { background: #ffffff; width: 100%; max-width: 860px; padding: 26px 34px; border: 1.5px solid #000; box-shadow: 0 10px 25px rgba(0,0,0,0.12); color: #000; font-family: 'Times New Roman', Times, serif; }
+
+    .usn-row { display: flex; justify-content: flex-end; margin-bottom: 6px; }
     .usn-table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; }
-    .usn-table td { border: 1.2px solid #000; width: 24px; height: 24px; text-align: center; }
+    .usn-table td { border: 1.2px solid #000; width: 23px; height: 23px; text-align: center; }
     .usn-table td.usn-label { width: auto; padding: 0 8px; background: #f3f4f6; }
-    .college-header-wrap { display: flex; align-items: center; gap: 14px; border-bottom: 1.5px solid #000; padding-bottom: 8px; margin-bottom: 8px; }
-    .college-logo-box { width: 74px; height: 74px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-    .college-logo-box img { max-width: 74px; max-height: 74px; object-fit: contain; }
-    .college-header-text { flex: 1; text-align: center; padding-right: 24px; }
-    .college-header-text h1 { font-size: 1.36rem; letter-spacing: 0.4px; font-weight: bold; margin-bottom: 2px; }
-    .college-header-text .sub { font-size: 0.75rem; line-height: 1.35; }
-    .college-header-text .dept { font-size: 1.02rem; font-weight: bold; margin-top: 4px; font-family: Arial, sans-serif; }
-    .meta-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 6px; }
-    .meta-table td { padding: 3px 4px; vertical-align: top; }
+
+    /* 3-Column Header matching the printed paper:
+       Left: APSCE Crest | Center: College Title & Dept | Right: Framed Founder Portrait */
+    .college-header-3col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .crest-box {
+      width: 78px;
+      height: 88px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .crest-box img { max-width: 76px; max-height: 86px; object-fit: contain; }
+    .college-center-text {
+      flex: 1;
+      text-align: center;
+    }
+    .college-center-text h1 {
+      font-size: 1.38rem;
+      letter-spacing: 0.4px;
+      font-weight: bold;
+      margin-bottom: 2px;
+    }
+    .college-center-text .sub {
+      font-size: 0.73rem;
+      line-height: 1.3;
+    }
+    .college-center-text .dept {
+      font-size: 1.02rem;
+      font-weight: bold;
+      margin-top: 5px;
+      font-family: Arial, sans-serif;
+    }
+    .founder-box {
+      width: 72px;
+      height: 84px;
+      border: 1.5px solid #000;
+      padding: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+    }
+    .founder-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .meta-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 4px; }
+    .meta-table td { padding: 2px 4px; vertical-align: top; }
     .cia-banner { text-align: center; font-weight: bold; font-size: 1.05rem; text-decoration: underline; margin: 4px 0; }
     .note-bar { text-align: center; font-weight: bold; font-style: italic; font-size: 0.9rem; border-top: 1.5px solid #000; border-bottom: 1.5px solid #000; padding: 5px 0; margin-bottom: 10px; }
     .cia-qtable { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -80,12 +169,13 @@
     .cia-qtable td.center { text-align: center; font-weight: bold; }
     .or-row td { text-align: center; font-weight: bold; padding: 4px; background: #f3f4f6; letter-spacing: 1px; }
     .answer-box { margin-top: 16px; border-top: 2px dashed #444; padding-top: 12px; font-family: Arial, sans-serif; font-size: 0.84rem; }
+
     @media print {
       body { background: #fff !important; display: block !important; }
       .sidebar, .topbar, .no-print, footer { display: none !important; }
       .main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
       .paper-wrapper { background: #fff !important; padding: 0 !important; }
-      .a4-sheet { box-shadow: none !important; border: 1.5px solid #000 !important; padding: 14px 18px !important; max-width: 100% !important; }
+      .a4-sheet { box-shadow: none !important; border: 1.5px solid #000 !important; padding: 12px 16px !important; max-width: 100% !important; }
       @page { size: A4 portrait; margin: 10mm; }
     }
   </style>
@@ -94,7 +184,7 @@
   <aside class="sidebar no-print">
     <div>
       <div class="brand">
-        <div class="brand-tag">VTU • NBA / NAAC Suite</div>
+        <div class="brand-tag">VTU 2025 Scheme • OBE Suite</div>
         <h1>APS College of Engineering</h1>
         <p>Dept. of Information Science &amp; Engg.</p>
       </div>
@@ -125,9 +215,10 @@
           Course Outcome Attainment Tracker &amp; Student Completion Verification
         </div>
       </div>
-      <div class="course-chip">VTU Course: BCS302 (DDCO)</div>
+      <div class="course-chip">VTU 2025 Scheme: BCS302 (DDCO)</div>
     </div>
 
+    <!-- TAB 01: CO1-CO5 ATTAINMENT TRACKER -->
     <section id="tab-obe" class="panel active">
       <div class="kpi-row">
         <div class="kpi"><div class="kpi-label">Enrolled Students</div><div class="kpi-val" id="kpiTotal">0</div></div>
@@ -161,71 +252,170 @@
       </div>
     </section>
 
+    <!-- TAB 02: APSCE OFFICIAL CIA QUESTION PAPER GENERATOR -->
     <section id="tab-blooms" class="panel">
       <div class="card no-print">
         <h3>
-          <span>Exam Header &amp; Pattern Configuration</span>
+          <span>VTU 2025 Scheme DDCO — Exam Configuration &amp; Syllabus Input</span>
           <div style="display:flex; gap:10px;">
             <button class="btn btn-outline" onclick="toggleAnswers()">Show / Hide Answer Key</button>
             <button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save Official PDF</button>
           </div>
         </h3>
-        <div class="grid-4">
-          <div><label>Department</label><select id="ciaDept" onchange="renderPaper()"><option value="Department of Information Science & Engineering">Department of Information Science &amp; Engineering</option><option value="Department of Computer Science & Engineering">Department of Computer Science &amp; Engineering</option><option value="Department of Mathematics">Department of Mathematics</option></select></div>
-          <div><label>Course Name &amp; Code</label><input id="ciaCourse" value="Digital Design and Computer Organization (BCS302)" oninput="renderPaper()" /></div>
-          <div><label>Assessment Type</label><select id="ciaType" onchange="renderPaper()"><option value="Continuous Internal Assessment - I">Continuous Internal Assessment - I</option><option value="Continuous Internal Assessment - II">Continuous Internal Assessment - II</option><option value="Continuous Internal Assessment - III">Continuous Internal Assessment - III</option></select></div>
-          <div><label>Subject Handled By (Faculty)</label><input id="ciaFaculty" value="Prof. Faculty Mentor, Dept. of ISE" oninput="renderPaper()" /></div>
+
+        <!-- VTU 2025 SCHEME DDCO PORTIONS / MODULE SELECTOR -->
+        <div class="syllabus-box">
+          <div class="syllabus-title">
+            <span>📚 Step 1: Select VTU 2025 Scheme DDCO Syllabus Portions (Input for Question Generation)</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="presetCIA(1)">CIA-I Portions (Mod 1 &amp; 2)</button>
+              <button class="btn btn-outline btn-sm" onclick="presetCIA(2)">CIA-II Portions (Mod 3 &amp; 4)</button>
+              <button class="btn btn-outline btn-sm" onclick="presetCIA(3)">CIA-III Portions (Mod 4 &amp; 5)</button>
+            </div>
+          </div>
+          <div class="mod-grid">
+            <label class="mod-card selected" id="card-m1">
+              <input type="checkbox" id="mod1" checked onchange="toggleModCard(1)" />
+              <strong>Module 1 (CO1)</strong><br/>Digital Logic, K-Maps, Quine-McCluskey, Combinational Circuits
+            </label>
+            <label class="mod-card selected" id="card-m2">
+              <input type="checkbox" id="mod2" checked onchange="toggleModCard(2)" />
+              <strong>Module 2 (CO2)</strong><br/>Adders, MUX, Decoders, Latches, Flip-Flops, Counters &amp; Registers
+            </label>
+            <label class="mod-card" id="card-m3">
+              <input type="checkbox" id="mod3" onchange="toggleModCard(3)" />
+              <strong>Module 3 (CO3)</strong><br/>Basic Structure of Computers, Addressing Modes, Instructions &amp; Stacks
+            </label>
+            <label class="mod-card" id="card-m4">
+              <input type="checkbox" id="mod4" onchange="toggleModCard(4)" />
+              <strong>Module 4 (CO4)</strong><br/>Input/Output Organization, Interrupts, DMA, Cache &amp; Virtual Memory
+            </label>
+            <label class="mod-card" id="card-m5">
+              <input type="checkbox" id="mod5" onchange="toggleModCard(5)" />
+              <strong>Module 5 (CO5)</strong><br/>Basic Processing Unit, Hardwired &amp; Microprogrammed Control, Pipelining
+            </label>
+          </div>
         </div>
+
+        <div class="grid-4">
+          <div>
+            <label>Department</label>
+            <select id="ciaDept" onchange="renderPaper()">
+              <option value="Department of Information Science & Engineering">Department of Information Science &amp; Engineering</option>
+              <option value="Department of Computer Science & Engineering">Department of Computer Science &amp; Engineering</option>
+              <option value="Department of Mathematics">Department of Mathematics</option>
+            </select>
+          </div>
+          <div>
+            <label>Course Name &amp; Code (VTU 2025 Scheme)</label>
+            <input id="ciaCourse" value="Digital Design and Computer Organization (1BICS302 / BCS302)" oninput="renderPaper()" />
+          </div>
+          <div>
+            <label>Assessment Type</label>
+            <select id="ciaType" onchange="renderPaper()">
+              <option value="Continuous Internal Assessment - I">Continuous Internal Assessment - I</option>
+              <option value="Continuous Internal Assessment - II">Continuous Internal Assessment - II</option>
+              <option value="Continuous Internal Assessment - III">Continuous Internal Assessment - III</option>
+            </select>
+          </div>
+          <div>
+            <label>Subject Handled By (Faculty)</label>
+            <input id="ciaFaculty" value="Prof. Faculty Mentor, Dept. of ISE" oninput="renderPaper()" />
+          </div>
+        </div>
+
         <div class="grid-4">
           <div><label>Exam Date</label><input id="ciaDate" value="09-12-2026" oninput="renderPaper()" /></div>
           <div><label>Semester</label><input id="ciaSem" value="III" oninput="renderPaper()" /></div>
           <div><label>Time &amp; Duration</label><input id="ciaTime" value="9:30am to 11:00am (90 Mins)" oninput="renderPaper()" /></div>
-          <div><label>Upload Custom APSCE Logo (Optional)</label><input type="file" accept="image/*" onchange="uploadLogo(event)" style="padding:6px; font-size:0.78rem;" /></div>
+          <div><label>Specific Focus Topic (Optional)</label><input id="ciaKeyword" placeholder="e.g. Carry Look-Ahead Adder, Cache" /></div>
         </div>
-        <div style="display:flex; gap:12px; align-items:center; margin-top:6px; flex-wrap:wrap;">
-          <input id="ciaKeyword" placeholder="Optional Syllabus Topic Keyword (e.g. K-Map, Flip-Flops, Pipelining)" style="max-width:360px;" />
-          <button class="btn btn-primary" onclick="generateOfficialPaper()">⚡ Randomize &amp; Generate 50-Mark CIA Paper</button>
-          <span style="font-size:0.8rem; color:var(--muted);">Pattern: <strong>Q1 or Q2</strong> (20M) &bull; <strong>Q3 or Q4</strong> (20M) &bull; <strong>Q5 or Q6</strong> (10M) = <strong>50 Marks</strong></span>
+
+        <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:6px;">
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn btn-primary" onclick="generateOfficialPaper()">⚡ Generate 50-Mark Paper from Selected Portions</button>
+            <span style="font-size:0.8rem; color:var(--muted);">Pattern: <strong>Q1/Q2</strong> (20M) &bull; <strong>Q3/Q4</strong> (20M) &bull; <strong>Q5/Q6</strong> (10M)</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; font-size:0.75rem;">
+            <span>Crest:</span><input type="file" accept="image/*" onchange="uploadCrest(event)" style="width:145px; padding:4px; font-size:0.72rem;" />
+            <span>Founder:</span><input type="file" accept="image/*" onchange="uploadFounder(event)" style="width:145px; padding:4px; font-size:0.72rem;" />
+          </div>
         </div>
       </div>
 
+      <!-- A4 PRINTABLE EXAM SHEET (MATCHING OFFICIAL APSCE LAYOUT) -->
       <div class="paper-wrapper">
         <div class="a4-sheet" id="a4Sheet">
+          <!-- Top Right USN Box -->
           <div class="usn-row">
-            <table class="usn-table"><tr><td class="usn-label">USN</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+            <table class="usn-table">
+              <tr><td class="usn-label">USN</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </table>
           </div>
-          <div class="college-header-wrap">
-            <div class="college-logo-box" id="logoContainer">
-              <svg width="72" height="72" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#111111" stroke-width="3"/>
-                <circle cx="60" cy="60" r="47" fill="none" stroke="#111111" stroke-width="1.5" stroke-dasharray="2,2"/>
-                <path id="topArc" d="M 18,60 A 42,42 0 1,1 102,60" fill="none"/>
-                <text font-size="8.2" font-weight="bold" font-family="Arial, sans-serif" fill="#111"><textPath href="#topArc" startOffset="50%" text-anchor="middle">APS COLLEGE OF ENGINEERING</textPath></text>
-                <path d="M40,42 L80,42 L76,74 Q60,88 44,74 Z" fill="none" stroke="#111111" stroke-width="2.2"/>
-                <path d="M60,46 Q65,54 60,60 Q55,54 60,46 Z" fill="#111111"/>
-                <path d="M47,63 Q60,69 73,63 L70,68 Q60,73 50,68 Z" fill="#111111"/>
-                <text x="60" y="96" font-size="8.5" font-weight="bold" font-family="Times New Roman, serif" text-anchor="middle" fill="#111">ESTD. 1997</text>
-                <text x="60" y="106" font-size="6.8" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle" fill="#111">BENGALURU</text>
+
+          <!-- 3-Column Header: Left APSCE Crest | Center College Title | Right Framed Founder Photo -->
+          <div class="college-header-3col">
+            <div class="crest-box" id="crestContainer">
+              <img src="/aps_crest.jpeg" alt="APSCE Crest" onerror="this.style.display='none'; document.getElementById('fallbackCrest').style.display='block';" />
+              <svg id="fallbackCrest" style="display:none;" width="74" height="84" viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="60" cy="56" rx="44" ry="50" fill="#fff" stroke="#000" stroke-width="2.5"/>
+                <ellipse cx="60" cy="56" rx="26" ry="34" fill="#fff" stroke="#000" stroke-width="1.8"/>
+                <path d="M60,34 Q67,44 60,52 Q53,44 60,34 Z" fill="#000"/>
+                <rect x="44" y="64" width="32" height="8" fill="#000"/>
+                <path d="M12,108 Q60,96 108,108 L104,124 Q60,112 16,124 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+                <text x="60" y="116" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#000">A.P.S. COLLEGE OF ENGINEERING</text>
               </svg>
             </div>
-            <div class="college-header-text">
+
+            <div class="college-center-text">
               <h1>APS COLLEGE OF ENGINEERING</h1>
-              <div class="sub">Affiliated to VTU, Belagavi, Approved by AICTE, New Delhi, Accredited by NAAC &amp; NBA (ECE, CSE)<br/>Anantha Gnana Gangothri Campus, Somanahalli, Kanakapura Road, Bengaluru - 560116</div>
+              <div class="sub">
+                Affiliated to VTU, Belagavi, Approved by AICTE, New Delhi, Accredited by NAAC &amp; NBA (ECE, CSE)<br/>
+                Anantha Gnana Gangothri Campus, Somanahalli, Kanakapura Road, Bengaluru - 560116
+              </div>
               <div class="dept" id="outDept">Department of Information Science &amp; Engineering</div>
             </div>
+
+            <div class="founder-box" id="founderContainer">
+              <img src="/aps_founder.jpeg" alt="Founder" onerror="this.parentElement.style.background='#f3f4f6';" />
+            </div>
           </div>
+
           <table class="meta-table">
-            <tr><td style="width:65%;"><strong>Course Name and Code:</strong> <span id="outCourse">Digital Design and Computer Organization (BCS302)</span></td><td style="width:35%; text-align:right;"><strong>Semester:</strong> <span id="outSem">III</span></td></tr>
-            <tr><td><strong>Date:</strong> <span id="outDate">09-12-2026</span></td><td style="text-align:right;"><strong>Time:</strong> <span id="outTimeOnly">9:30am to 11:00am</span></td></tr>
-            <tr><td><strong>Subject handled:</strong> <span id="outFaculty">Prof. Faculty Mentor, Dept. of ISE</span></td><td style="text-align:right;"><strong>Duration:</strong> <span id="outDuration">90 Minutes</span></td></tr>
-            <tr><td><strong>Max. Marks: 50</strong></td><td></td></tr>
+            <tr>
+              <td style="width:68%;"><strong>Course Name and Code:</strong> <span id="outCourse">Digital Design and Computer Organization (1BICS302 / BCS302)</span></td>
+              <td style="width:32%; text-align:right;"><strong>Semester:</strong> <span id="outSem">III</span></td>
+            </tr>
+            <tr>
+              <td><strong>Date:</strong> <span id="outDate">09-12-2026</span></td>
+              <td style="text-align:right;"><strong>Time:</strong> <span id="outTimeOnly">9:30am to 11:00am</span></td>
+            </tr>
+            <tr>
+              <td><strong>Subject handled:</strong> <span id="outFaculty">Prof. Faculty Mentor, Dept. of ISE</span></td>
+              <td style="text-align:right;"><strong>Duration:</strong> <span id="outDuration">90 Minutes</span></td>
+            </tr>
+            <tr>
+              <td><strong>Max. Marks: 50</strong></td>
+              <td></td>
+            </tr>
           </table>
+
           <div class="cia-banner" id="outType">Continuous Internal Assessment - I</div>
           <div class="note-bar">Note: Answer Q No 1 or 2, Q No 3 or 4, and Q No 5 or 6</div>
+
           <table class="cia-qtable">
-            <thead><tr><th style="width:8%;">Q.<br/>No.</th><th style="width:70%;">Questions</th><th style="width:8%;">Marks</th><th style="width:7%;">CO</th><th style="width:7%;">RBT<br/>Level</th></tr></thead>
+            <thead>
+              <tr>
+                <th style="width:8%;">Q.<br/>No.</th>
+                <th style="width:70%;">Questions</th>
+                <th style="width:8%;">Marks</th>
+                <th style="width:7%;">CO</th>
+                <th style="width:7%;">RBT<br/>Level</th>
+              </tr>
+            </thead>
             <tbody id="ciaQuestionBody"></tbody>
           </table>
+
           <div class="answer-box" id="answerKeyBox" style="display:none;">
             <strong>FACULTY EVALUATION SCHEME &amp; ANSWER KEY (CONFIDENTIAL):</strong>
             <div id="answerKeyList" style="margin-top:6px; line-height:1.5;"></div>
@@ -243,44 +433,89 @@
       btn.classList.add('active');
       const titles = {
         obe: ['OBE CO1–CO5 Attainment & Verification Matrix', 'Course Outcome Attainment Tracker & Student Completion Verification'],
-        blooms: ['APSCE Official CIA Question Paper Generator', 'Automated Bloom\'s Taxonomy (RBT) & Course Outcome (CO) Assessment Builder']
+        blooms: ['APSCE Official CIA Question Paper Generator', 'VTU 2025 Scheme DDCO Syllabus-Driven Assessment Builder']
       };
       document.getElementById('pageTitle').textContent = titles[tab][0];
       document.getElementById('pageSub').textContent = titles[tab][1];
     }
 
-    function uploadLogo(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById('logoContainer').innerHTML = `<img src="${e.target.result}" alt="APSCE Logo" />`;
-      };
-      reader.readAsDataURL(file);
+    function uploadCrest(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById('crestContainer').innerHTML = `<img src="${ev.target.result}" alt="APSCE Crest" />`; };
+      r.readAsDataURL(f);
     }
 
-    const questionBank = {
-      CO1: [
-        { q: "Simplify the Boolean function F(A,B,C,D) = Σm(0,1,2,5,8,9,10) + d(3,7,11) using Karnaugh Map and realize using basic gates.", m: 6, rbt: "L3", ans: "F = B'D' + B'C' + A'C'D; draw 2-level AND-OR logic." },
-        { q: "Explain Quine-McCluskey tabular minimization method and find minimal SOP for F(A,B,C,D) = Σm(1,3,5,7,9,11,13,15).", m: 7, rbt: "L3", ans: "Group minterms by 1s count, match prime implicants; minimal SOP F = D." },
-        { q: "Convert the given expression Y = (A + B)(B' + C)(A' + C') into canonical POS form and implement using NOR gates only.", m: 7, rbt: "L2", ans: "Expand missing literals using X·X'=0, apply De Morgan's theorem for NOR realization." },
-        { q: "Define Prime Implicant and Essential Prime Implicant. Minimize F(W,X,Y,Z) = Σm(0,2,4,5,6,7,8,10,13,15) using K-Map.", m: 6, rbt: "L2", ans: "PI: maximal group of 1s; EPI: covers at least one unique minterm. F = W'X + XZ + X'Z'." },
-        { q: "Design a 4-variable combinational circuit that outputs 1 when the binary input is a prime number (2, 3, 5, 7, 11, 13).", m: 7, rbt: "L4", ans: "F(A,B,C,D) = Σm(2,3,5,7,11,13) = A'B'C + A'BD + B'CD + BC'D." },
-        { q: "Demonstrate hazard-free combinational circuit design for F(A,B,C) = Σm(1,3,5,7) by adding redundant consensus terms.", m: 7, rbt: "L3", ans: "Identify static-1 hazard transition and add consensus prime implicant." }
+    function uploadFounder(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { document.getElementById('founderContainer').innerHTML = `<img src="${ev.target.result}" alt="Founder" />`; };
+      r.readAsDataURL(f);
+    }
+
+    function toggleModCard(m) {
+      const cb = document.getElementById('mod' + m);
+      const card = document.getElementById('card-m' + m);
+      card.classList.toggle('selected', cb.checked);
+    }
+
+    function presetCIA(ciaNum) {
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('mod' + i).checked = false;
+        document.getElementById('card-m' + i).classList.remove('selected');
+      }
+      if (ciaNum === 1) {
+        document.getElementById('ciaType').value = "Continuous Internal Assessment - I";
+        [1, 2].forEach(i => { document.getElementById('mod' + i).checked = true; toggleModCard(i); });
+      } else if (ciaNum === 2) {
+        document.getElementById('ciaType').value = "Continuous Internal Assessment - II";
+        [3, 4].forEach(i => { document.getElementById('mod' + i).checked = true; toggleModCard(i); });
+      } else {
+        document.getElementById('ciaType').value = "Continuous Internal Assessment - III";
+        [4, 5].forEach(i => { document.getElementById('mod' + i).checked = true; toggleModCard(i); });
+      }
+      generateOfficialPaper();
+    }
+
+    // COMPLETE VTU 2025 SCHEME DDCO QUESTION BANK (MODULES 1 TO 5 / CO1 TO CO5)
+    const vtu2025Bank = {
+      1: [
+        { co: "CO1", q: "Simplify the Boolean function F(A,B,C,D) = Σm(0,1,2,5,8,9,10) + d(3,7,11) using Karnaugh Map and realize using basic gates.", m: 6, rbt: "L3", ans: "F = B'D' + B'C' + A'C'D; draw 2-level AND-OR logic." },
+        { co: "CO1", q: "Explain Quine-McCluskey tabular minimization method and find minimal SOP for F(A,B,C,D) = Σm(1,3,5,7,9,11,13,15).", m: 7, rbt: "L3", ans: "Group minterms by 1s count, match prime implicants; minimal SOP F = D." },
+        { co: "CO1", q: "Convert Y = (A + B)(B' + C)(A' + C') into canonical POS form and implement using NOR gates only.", m: 7, rbt: "L2", ans: "Expand missing literals using X·X'=0, apply De Morgan's theorem for NOR realization." },
+        { co: "CO1", q: "Define Prime Implicant and Essential Prime Implicant. Minimize F(W,X,Y,Z) = Σm(0,2,4,5,6,7,8,10,13,15) using K-Map.", m: 6, rbt: "L2", ans: "PI: maximal group of 1s; EPI: covers at least one unique minterm. F = W'X + XZ + X'Z'." },
+        { co: "CO1", q: "Design a 4-variable combinational circuit that outputs 1 when the binary input is a prime number (2, 3, 5, 7, 11, 13).", m: 7, rbt: "L4", ans: "F(A,B,C,D) = Σm(2,3,5,7,11,13) = A'B'C + A'BD + B'CD + BC'D." },
+        { co: "CO1", q: "Write a Verilog HDL dataflow and structural description for a 4-bit binary-to-Gray code converter.", m: 7, rbt: "L3", ans: "G3=B3, G2=B3^B2, G1=B2^B1, G0=B1^B0; write module & assign statements." }
       ],
-      CO2: [
-        { q: "Design a 4-bit Carry Look-Ahead (CLA) Adder with neat logic diagram and derive carry generate (Gi) and propagate (Pi) equations.", m: 6, rbt: "L3", ans: "Gi = Ai·Bi, Pi = Ai ⊕ Bi, Ci+1 = Gi + Pi·Ci; eliminates ripple delay." },
-        { q: "Implement the Boolean function F(A,B,C,D) = Σm(0,1,3,4,8,9,15) using an 8:1 Multiplexer with A, B, C as select lines.", m: 7, rbt: "L3", ans: "Construct implementation table with D/D'/0/1 inputs for I0..I7." },
-        { q: "Differentiate between Decoder and Demultiplexer. Realize a Full Subtractor using a 3:8 Decoder and external NAND gates.", m: 7, rbt: "L2", ans: "Diff = Σm(1,2,4,7), Borrow = Σm(1,2,3,7); connect decoder outputs to NAND." },
-        { q: "Explain the working of a Master-Slave JK Flip-Flop with truth table and timing diagram. How does it eliminate race-around condition?", m: 6, rbt: "L2", ans: "Master triggers on CLK=1, Slave on CLK=0; prevents multiple toggling in one clock pulse." },
-        { q: "Design a synchronous Mod-6 Up Counter using JK Flip-Flops. Show state table, excitation table, and K-map simplification.", m: 7, rbt: "L4", ans: "States 000 to 101; derive JA, KA, JB, KB, JC, KC from JK excitation table." },
-        { q: "Construct a 4-bit Bidirectional Shift Register with parallel load capability and explain its four modes of operation.", m: 7, rbt: "L3", ans: "Mode select S1S0: 00 Hold, 01 Shift Right, 10 Shift Left, 11 Parallel Load." }
+      2: [
+        { co: "CO2", q: "Design a 4-bit Carry Look-Ahead (CLA) Adder with neat logic diagram and derive carry generate (Gi) and propagate (Pi) equations.", m: 6, rbt: "L3", ans: "Gi = Ai·Bi, Pi = Ai ⊕ Bi, Ci+1 = Gi + Pi·Ci; eliminates ripple delay." },
+        { co: "CO2", q: "Implement F(A,B,C,D) = Σm(0,1,3,4,8,9,15) using an 8:1 Multiplexer with A, B, C as select lines.", m: 7, rbt: "L3", ans: "Construct implementation table with D/D'/0/1 inputs for I0..I7." },
+        { co: "CO2", q: "Realize a Full Subtractor using a 3:8 Decoder (74138) and external NAND gates. Write its truth table.", m: 7, rbt: "L2", ans: "Diff = Σm(1,2,4,7), Borrow = Σm(1,2,3,7); connect decoder outputs to NAND." },
+        { co: "CO2", q: "Explain the working of a Master-Slave JK Flip-Flop with truth table and timing diagram. How does it eliminate race-around condition?", m: 6, rbt: "L2", ans: "Master triggers on CLK=1, Slave on CLK=0; prevents multiple toggling in one clock pulse." },
+        { co: "CO2", q: "Design a synchronous Mod-6 Up Counter using JK Flip-Flops. Show state table, excitation table, and K-map simplification.", m: 7, rbt: "L4", ans: "States 000 to 101; derive JA, KA, JB, KB, JC, KC from JK excitation table." },
+        { co: "CO2", q: "Construct a 4-bit Bidirectional Shift Register with parallel load capability and explain its four modes of operation.", m: 7, rbt: "L3", ans: "Mode select S1S0: 00 Hold, 01 Shift Right, 10 Shift Left, 11 Parallel Load." }
       ],
-      CO3: [
-        { q: "Explain the basic operational concepts of a computer with a neat block diagram showing Processor, Memory, MAR, MDR, PC, and IR.", m: 5, rbt: "L2", ans: "Detail instruction fetch cycle: PC -> MAR -> Memory -> MDR -> IR -> ALU execution." },
-        { q: "Compare Big-Endian and Little-Endian byte addressing schemes with an example storing 32-bit word 0x12345678 at address 1000.", m: 5, rbt: "L2", ans: "Big-Endian stores MSB 12 at 1000; Little-Endian stores LSB 78 at 1000." },
-        { q: "Analyze different Addressing Modes (Immediate, Direct, Indirect, Index, Auto-increment) with assembly examples and effective address formulas.", m: 5, rbt: "L3", ans: "EA = Val, EA = Loc, EA = [Loc], EA = X + [Ri], EA = [Ri]; Ri <- Ri + d." },
-        { q: "Explain subroutine linkage using Link Register and Processor Stack. How are nested subroutine calls handled without losing return addresses?", m: 5, rbt: "L3", ans: "Push Link Register onto stack using SP before nested call; pop on return." }
+      3: [
+        { co: "CO3", q: "Explain the basic operational concepts of a computer with a neat block diagram showing Processor, Memory, MAR, MDR, PC, and IR.", m: 6, rbt: "L2", ans: "Detail instruction fetch cycle: PC -> MAR -> Memory -> MDR -> IR -> ALU execution." },
+        { co: "CO3", q: "Compare Big-Endian and Little-Endian byte addressing schemes with an example storing 32-bit word 0x12345678 at address 1000.", m: 7, rbt: "L2", ans: "Big-Endian stores MSB 12 at 1000; Little-Endian stores LSB 78 at 1000." },
+        { co: "CO3", q: "Analyze different Addressing Modes (Immediate, Direct, Indirect, Index, Auto-increment) with assembly examples and effective address formulas.", m: 7, rbt: "L3", ans: "EA = Val, EA = Loc, EA = [Loc], EA = X + [Ri], EA = [Ri]; Ri <- Ri + d." },
+        { co: "CO3", q: "Explain subroutine linkage using Link Register and Processor Stack. How are nested subroutine calls handled without losing return addresses?", m: 6, rbt: "L3", ans: "Push Link Register onto stack using SP before nested call; pop on return." },
+        { co: "CO3", q: "Write an assembly program using straight-line sequencing and branching to add N numbers stored in memory locations NUM1 through NUMN.", m: 7, rbt: "L3", ans: "Initialize R0=N, R1=#NUM1, Clear R2; Loop: Add (R1)+, R2; Dec R0; Branch>0 Loop." },
+        { co: "CO3", q: "Define Processor Clock, Clock Rate, and Basic Performance Equation (T = N*S/R). Explain how compiler and ISA affect execution time.", m: 7, rbt: "L2", ans: "T = (N × S)/R; discuss instruction count N, CPI S, and clock frequency R." }
+      ],
+      4: [
+        { co: "CO4", q: "Explain Memory-Mapped I/O vs I/O-Mapped I/O. How does the processor handle multiple hardware interrupts using Daisy Chaining?", m: 6, rbt: "L2", ans: "Common address space vs separate I/O space; daisy chain passes INTA serially by priority." },
+        { co: "CO4", q: "Describe Direct Memory Access (DMA) controller operation with a neat block diagram. Differentiate Cycle Stealing and Burst Mode.", m: 7, rbt: "L3", ans: "DMA transfers blocks directly between I/O and RAM via BR/BG bus arbitration signals." },
+        { co: "CO4", q: "Compare Direct Mapping, Associative Mapping, and Set-Associative Cache Mapping techniques with address bit field breakdowns.", m: 7, rbt: "L3", ans: "Tag, Block/Set, Word fields; discuss hit ratio, hardware cost, and conflict misses." },
+        { co: "CO4", q: "Explain Virtual Memory address translation using Page Table and Translation Lookaside Buffer (TLB) with a neat diagram.", m: 6, rbt: "L2", ans: "Virtual Page Number -> TLB/Page Table -> Physical Page Frame + Offset." },
+        { co: "CO4", q: "A 4-way set-associative cache has 64 blocks with 16 words per block. Main memory has 4096 blocks. Calculate Tag, Set, and Word bits.", m: 7, rbt: "L4", ans: "Sets = 64/4 = 16 (4 bits), Word = 4 bits, Main mem = 16 bits -> Tag = 8 bits." },
+        { co: "CO4", q: "Explain Read and Write operations in Synchronous vs Asynchronous Bus protocols with timing diagrams.", m: 7, rbt: "L2", ans: "Common clock edge vs Master-Ready / Slave-Accept handshaking." }
+      ],
+      5: [
+        { co: "CO5", q: "Draw and explain the Single-Bus Organization of the datapath inside a processor. Trace the control sequence for Add (R3), R1.", m: 6, rbt: "L3", ans: "Steps: PCout, MARin, Read, Select4, Add, Zin; Zout, PCin, WMFC; MDRout, IRin; R3out, MARin, Read; R1out, Yin, WMFC; MDRout, Add, Zin; Zout, R1in, End." },
+        { co: "CO5", q: "Compare Hardwired Control Unit and Microprogrammed Control Unit design with neat block diagrams.", m: 7, rbt: "L2", ans: "Combinational logic/PLA speed vs Control Store ROM flexibility and microinstruction sequencing." },
+        { co: "CO5", q: "Explain 4-stage Instruction Pipelining (Fetch, Decode, Execute, Write) and analyze Structural, Data, and Control Hazards.", m: 7, rbt: "L3", ans: "Show pipeline space-time diagram, operand forwarding, and branch delay slots." },
+        { co: "CO5", q: "Describe Microinstruction Sequencing using Next-Address Field and Bit-ORing techniques to handle conditional branches.", m: 5, rbt: "L3", ans: "µPC + external condition flags ORed into low-order address bits of control store." }
       ]
     };
 
@@ -306,22 +541,40 @@
 
     function generateOfficialPaper() {
       renderPaper();
-      const kw = document.getElementById('ciaKeyword').value.trim();
-      const q1 = pickRandom(questionBank.CO1, 3);
-      const q2 = pickRandom(questionBank.CO1, 3);
-      const q3 = pickRandom(questionBank.CO2, 3);
-      const q4 = pickRandom(questionBank.CO2, 3);
-      const q5 = pickRandom(questionBank.CO3, 2);
-      const q6 = pickRandom(questionBank.CO3, 2);
+      const selectedMods = [];
+      for (let i = 1; i <= 5; i++) {
+        if (document.getElementById('mod' + i).checked) selectedMods.push(i);
+      }
+      if (selectedMods.length === 0) {
+        alert("Please select at least one VTU 2025 Scheme DDCO Module!");
+        return;
+      }
 
+      // Build question pools from selected VTU 2025 Scheme modules
+      const modA = selectedMods[0];
+      const modB = selectedMods.length > 1 ? selectedMods[1] : selectedMods[0];
+      const modC = selectedMods.length > 2 ? selectedMods[2] : modB;
+
+      const q1 = pickRandom(vtu2025Bank[modA], 3);
+      const q2 = pickRandom(vtu2025Bank[modA], 3);
+      const q3 = pickRandom(vtu2025Bank[modB], 3);
+      const q4 = pickRandom(vtu2025Bank[modB], 3);
+      const q5 = pickRandom(vtu2025Bank[modC], 2).map(x => ({ ...x, m: 5 }));
+      const q6 = pickRandom(vtu2025Bank[modC], 2).map(x => ({ ...x, m: 5 }));
+
+      const kw = document.getElementById('ciaKeyword').value.trim();
       if (kw) {
-        q1[0] = { q: `Analyze and design a digital logic module incorporating ${kw} for BCS302 architectural requirements, showing truth table and optimized gate diagram.`, m: 6, rbt: "L4", ans: `Define truth table for ${kw}, minimize boolean equations, and draw 2-level gate implementation.` };
+        q1[0] = {
+          co: `CO${modA}`,
+          q: `Analyze and design a digital architecture module incorporating ${kw} as per VTU 2025 Scheme DDCO syllabus, with neat diagram and truth/timing table.`,
+          m: 6, rbt: "L4", ans: `Define specifications for ${kw}, derive logic/control equations, and draw complete block diagram.`
+        };
       }
 
       const blocks = [
-        { num: "1", items: q1, co: "CO1" }, { or: true }, { num: "2", items: q2, co: "CO1" },
-        { num: "3", items: q3, co: "CO2" }, { or: true }, { num: "4", items: q4, co: "CO2" },
-        { num: "5", items: q5, co: "CO3" }, { or: true }, { num: "6", items: q6, co: "CO3" }
+        { num: "1", items: q1 }, { or: true }, { num: "2", items: q2 },
+        { num: "3", items: q3 }, { or: true }, { num: "4", items: q4 },
+        { num: "5", items: q5 }, { or: true }, { num: "6", items: q6 }
       ];
 
       const tbody = document.getElementById('ciaQuestionBody');
@@ -332,8 +585,8 @@
         if (b.or) { tbody.innerHTML += `<tr class="or-row"><td colspan="5">OR</td></tr>`; return; }
         b.items.forEach((item, idx) => {
           const label = `${b.num} ${subs[idx]}`;
-          tbody.innerHTML += `<tr><td class="center">${label}</td><td>${item.q}</td><td class="center">${item.m}</td><td class="center">${b.co}</td><td class="center">${item.rbt}</td></tr>`;
-          ansList.innerHTML += `<div><strong>Q${label} (${b.co}, ${item.rbt}, ${item.m}M):</strong> ${item.ans}</div>`;
+          tbody.innerHTML += `<tr><td class="center">${label}</td><td>${item.q}</td><td class="center">${item.m}</td><td class="center">${item.co}</td><td class="center">${item.rbt}</td></tr>`;
+          ansList.innerHTML += `<div><strong>Q${label} (${item.co}, ${item.rbt}, ${item.m}M):</strong> ${item.ans}</div>`;
         });
       });
     }
