@@ -1,13 +1,13 @@
 # APS College of Engineering — OBE & CIA Assessment Portal
 
-Full-stack web application built for **Department of Information Science & Engineering, APS College of Engineering (VTU — BCS302: Digital Design & Computer Organization)**.
+Full-stack web application built for **Department of Information Science & Engineering, APS College of Engineering (VTU — 1BCS303: Digital Design & Computer Organization)**.
 
 ## Team Members & Responsibilities
 | Name | USN | Role & Contribution |
 | :--- | :--- | :--- |
 | **Vismay** | `1AP25IS027` | Full-Stack Architecture, FastAPI Backend, SQLite Database & GitHub Integration |
 | **Abhishek** | `1AP25IS001` | OBE Attainment Logic, CO1–CO5 `Yes ✓` Threshold Verification & UI Testing |
-| **Preetham P** | `1AP25IS017` | BCS302 Syllabus Question Bank Curation, Bloom's Taxonomy Mapping (`L2`–`L6`) & Answer Keys |
+| **Preetham P** | `1AP25IS017` | 1BCS303 Syllabus Question Bank Curation, Bloom's Taxonomy Mapping (`L2`–`L6`) & Answer Keys |
 | **Preetham M P** | `1AP25IS016` | Official APSCE CIA Question Paper Pattern Design, Print Layout & Documentation |
 
 ## Features

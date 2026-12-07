@@ -178,7 +178,7 @@ def list_students(threshold: float = 60.0):
 
     return {
         "college": "APS College of Engineering",
-        "course": "BCS302 - Digital Design and Computer Organization",
+        "course": "1BCS303 - Digital Design and Computer Organization",
         "threshold": threshold,
         "total_students": total,
         "full_co_completed_count": full_pass_count,
@@ -283,7 +283,7 @@ def generate_paper(req: QuestionRequest):
     return {
         "college": "APS COLLEGE OF ENGINEERING, BENGALURU",
         "department": "Department of Information Science & Engineering",
-        "course": "BCS302 - Digital Design and Computer Organization",
+        "course": "1BCS303 - Digital Design and Computer Organization",
         "total_marks": req.num_questions * req.marks_per_question,
         "marks_per_question": req.marks_per_question,
         "questions": selected,
