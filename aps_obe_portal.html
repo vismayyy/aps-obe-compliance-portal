@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>APS College of Engineering | OBE & CIA Exam Suite</title>
+  <title>APS College of Engineering | NBA CO–PO Attainment & CIA Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
@@ -14,151 +14,75 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Inter', -apple-system, sans-serif; background: var(--canvas); color: var(--text); display: flex; min-height: 100vh; }
-    .sidebar { width: 270px; background: var(--sidebar-bg); color: #f9fafb; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 18px; position: fixed; top: 0; bottom: 0; left: 0; border-right: 1px solid #1f2937; }
+    .sidebar { width: 265px; background: var(--sidebar-bg); color: #f9fafb; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 18px; position: fixed; top: 0; bottom: 0; left: 0; border-right: 1px solid #1f2937; }
     .brand { border-bottom: 1px solid #374151; padding-bottom: 18px; margin-bottom: 20px; }
     .brand-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 1.5px; color: #5eead4; text-transform: uppercase; }
     .brand h1 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-top: 6px; line-height: 1.3; color: #ffffff; }
     .brand p { font-size: 0.78rem; color: #9ca3af; margin-top: 4px; }
     .nav-group { display: flex; flex-direction: column; gap: 8px; }
-    .nav-btn { background: transparent; border: 1px solid transparent; color: #d1d5db; text-align: left; padding: 12px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.15s ease; }
+    .nav-btn { background: transparent; border: 1px solid transparent; color: #d1d5db; text-align: left; padding: 12px 14px; border-radius: 8px; font-size: 0.86rem; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.15s ease; }
     .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .nav-btn.active { background: rgba(15, 118, 110, 0.25); border-color: #14b8a6; color: #5eead4; font-weight: 600; }
     .nav-num { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: #1f2937; padding: 2px 6px; border-radius: 4px; color: #9ca3af; }
     .nav-btn.active .nav-num { background: #0f766e; color: #fff; }
     .sidebar-footer { border-top: 1px solid #374151; padding-top: 16px; font-size: 0.75rem; color: #9ca3af; line-height: 1.5; }
     .status-pill { display: inline-flex; align-items: center; gap: 6px; background: #064e3b; color: #6ee7b7; padding: 4px 10px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; margin-bottom: 10px; }
-    .main { margin-left: 270px; flex: 1; padding: 28px 36px; max-width: 1240px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .topbar h2 { font-size: 1.35rem; font-weight: 700; }
+    .main { margin-left: 265px; flex: 1; padding: 26px 32px; max-width: 1320px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .topbar h2 { font-size: 1.32rem; font-weight: 700; }
     .topbar .course-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h3 { font-size: 1.02rem; margin-bottom: 14px; color: #111827; display: flex; align-items: center; justify-content: space-between; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); overflow-x: auto; }
+    .card h3 { font-size: 1rem; margin-bottom: 12px; color: #111827; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
-    .grid-7 { display: grid; grid-template-columns: 1.2fr 1.4fr repeat(5, 0.7fr); gap: 10px; align-items: end; }
-    label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
-    input, select { width: 100%; padding: 9px 11px; border: 1px solid #d6d3d1; border-radius: 6px; font-family: inherit; font-size: 0.88rem; background: #fafaf9; }
+    .grid-10 { display: grid; grid-template-columns: 1.2fr 1.4fr repeat(8, 0.65fr); gap: 8px; align-items: end; }
+    label { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px 9px; border: 1px solid #d6d3d1; border-radius: 6px; font-family: inherit; font-size: 0.84rem; background: #fafaf9; }
     input:focus, select:focus { outline: none; border-color: var(--accent); background: #fff; }
-    .btn { padding: 10px 18px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.86rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+    .btn { padding: 9px 16px; border: none; border-radius: 6px; font-weight: 600; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: #0d9488; }
     .btn-dark { background: #111827; color: #fff; }
     .btn-dark:hover { background: #374151; }
     .btn-outline { background: #fff; border: 1px solid #d6d3d1; color: var(--text); }
     .btn-outline:hover { background: #f5f5f4; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 16px; }
-    .kpi-label { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
-    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    table.data-table th { text-align: left; padding: 10px 12px; background: #f5f5f4; border-bottom: 2px solid var(--border); font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
-    table.data-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
-    .badge-yes { background: #dcfce7; color: #166534; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.78rem; }
-    .badge-no { background: #fee2e2; color: #991b1b; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 0.78rem; }
+    .btn-sm { padding: 4px 9px; font-size: 0.76rem; }
 
-    /* VTU 2025 Scheme Syllabus Module Selector Box */
-    .syllabus-box {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-    }
-    .syllabus-title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #0f766e;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .mod-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-    .mod-card {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 8px 10px;
-      cursor: pointer;
-      font-size: 0.76rem;
-      line-height: 1.35;
-      transition: all 0.15s;
-    }
-    .mod-card.selected {
-      border-color: #0f766e;
-      background: #ccfbf1;
-    }
+    /* NBA Tables */
+    table.nba-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    table.nba-table th, table.nba-table td { border: 1px solid #d6d3d1; padding: 6px 7px; text-align: center; }
+    table.nba-table th { background: #f5f5f4; font-weight: 700; color: #1c1917; }
+    table.nba-table td.left { text-align: left; }
+    .yes-cell { background: #dcfce7; color: #166534; font-weight: 700; }
+    .no-cell { background: #fee2e2; color: #991b1b; font-weight: 700; }
+    .summary-row td { background: #f8fafc; font-weight: 700; }
+    .matrix-input { width: 42px; text-align: center; padding: 4px; font-weight: 600; }
+
+    /* VTU Syllabus Box */
+    .syllabus-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+    .syllabus-title { font-size: 0.82rem; font-weight: 700; color: #0f766e; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .mod-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .mod-card { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; cursor: pointer; font-size: 0.76rem; line-height: 1.35; }
+    .mod-card.selected { border-color: #0f766e; background: #ccfbf1; }
     .mod-card input { width: auto; margin-right: 5px; }
 
-    /* ============================================================
-       EXACT APS COLLEGE OF ENGINEERING CIA EXAM SHEET LAYOUT
-       ============================================================ */
+    /* OFFICIAL APSCE A4 EXAM SHEET */
     .paper-wrapper { background: #e7e5e4; padding: 28px; border-radius: 10px; display: flex; justify-content: center; }
     .a4-sheet { background: #ffffff; width: 100%; max-width: 860px; padding: 26px 34px; border: 1.5px solid #000; box-shadow: 0 10px 25px rgba(0,0,0,0.12); color: #000; font-family: 'Times New Roman', Times, serif; }
-
     .usn-row { display: flex; justify-content: flex-end; margin-bottom: 6px; }
     .usn-table { border-collapse: collapse; font-family: Arial, sans-serif; font-size: 0.78rem; font-weight: bold; }
     .usn-table td { border: 1.2px solid #000; width: 23px; height: 23px; text-align: center; }
     .usn-table td.usn-label { width: auto; padding: 0 8px; background: #f3f4f6; }
-
-    /* 3-Column Header matching the printed paper:
-       Left: APSCE Crest | Center: College Title & Dept | Right: Framed Founder Portrait */
-    .college-header-3col {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 6px;
-      margin-bottom: 6px;
-    }
-    .crest-box {
-      width: 78px;
-      height: 88px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .college-header-3col { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 6px; margin-bottom: 6px; }
+    .crest-box { width: 78px; height: 88px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .crest-box img { max-width: 76px; max-height: 86px; object-fit: contain; }
-    .college-center-text {
-      flex: 1;
-      text-align: center;
-    }
-    .college-center-text h1 {
-      font-size: 1.38rem;
-      letter-spacing: 0.4px;
-      font-weight: bold;
-      margin-bottom: 2px;
-    }
-    .college-center-text .sub {
-      font-size: 0.73rem;
-      line-height: 1.3;
-    }
-    .college-center-text .dept {
-      font-size: 1.02rem;
-      font-weight: bold;
-      margin-top: 5px;
-      font-family: Arial, sans-serif;
-    }
-    .founder-box {
-      width: 72px;
-      height: 84px;
-      border: 1.5px solid #000;
-      padding: 2px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-    }
+    .college-center-text { flex: 1; text-align: center; }
+    .college-center-text h1 { font-size: 1.38rem; letter-spacing: 0.4px; font-weight: bold; margin-bottom: 2px; }
+    .college-center-text .sub { font-size: 0.73rem; line-height: 1.3; }
+    .college-center-text .dept { font-size: 1.02rem; font-weight: bold; margin-top: 5px; font-family: Arial, sans-serif; }
+    .founder-box { width: 72px; height: 84px; border: 1.5px solid #000; padding: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: #fff; }
     .founder-box img { width: 100%; height: 100%; object-fit: cover; }
-
     .meta-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 4px; }
     .meta-table td { padding: 2px 4px; vertical-align: top; }
     .cia-banner { text-align: center; font-weight: bold; font-size: 1.05rem; text-decoration: underline; margin: 4px 0; }
@@ -169,7 +93,6 @@
     .cia-qtable td.center { text-align: center; font-weight: bold; }
     .or-row td { text-align: center; font-weight: bold; padding: 4px; background: #f3f4f6; letter-spacing: 1px; }
     .answer-box { margin-top: 16px; border-top: 2px dashed #444; padding-top: 12px; font-family: Arial, sans-serif; font-size: 0.84rem; }
-
     @media print {
       body { background: #fff !important; display: block !important; }
       .sidebar, .topbar, .no-print, footer { display: none !important; }
@@ -184,13 +107,13 @@
   <aside class="sidebar no-print">
     <div>
       <div class="brand">
-        <div class="brand-tag">VTU 2025 Scheme • OBE Suite</div>
+        <div class="brand-tag">VTU 2025 Scheme • NBA Suite</div>
         <h1>APS College of Engineering</h1>
         <p>Dept. of Information Science &amp; Engg.</p>
       </div>
       <div class="nav-group">
         <button class="nav-btn active" onclick="switchTab('obe', this)">
-          <span class="nav-num">01</span> CO1–CO5 Attainment Matrix
+          <span class="nav-num">01</span> NBA CO–PO Attainment
         </button>
         <button class="nav-btn" onclick="switchTab('blooms', this)">
           <span class="nav-num">02</span> CIA Question Paper (RBT)
@@ -210,60 +133,145 @@
   <main class="main">
     <div class="topbar no-print">
       <div>
-        <h2 id="pageTitle">OBE CO1–CO5 Attainment &amp; Verification Matrix</h2>
+        <h2 id="pageTitle">APSCE NBA / NAAC CO–PO Attainment Calculator</h2>
         <div id="pageSub" style="font-size:0.82rem; color:var(--muted); margin-top:2px;">
-          Course Outcome Attainment Tracker &amp; Student Completion Verification
+          Official Direct (CIE + SEE) &amp; Indirect Attainment Engine (Tables 2, 3, 4 &amp; 5)
         </div>
       </div>
       <div class="course-chip">VTU 2025 Scheme: 1BCS303 (DDCO)</div>
     </div>
 
-    <!-- TAB 01: CO1-CO5 ATTAINMENT TRACKER -->
+    <!-- ============================================================
+         TAB 01: OFFICIAL APSCE NBA CO-PO ATTAINMENT TEMPLATE ENGINE
+         ============================================================ -->
     <section id="tab-obe" class="panel active">
-      <div class="kpi-row">
-        <div class="kpi"><div class="kpi-label">Enrolled Students</div><div class="kpi-val" id="kpiTotal">0</div></div>
-        <div class="kpi"><div class="kpi-label">All CO1–CO5 Cleared (Yes ✓)</div><div class="kpi-val" id="kpiPassed" style="color:#0f766e;">0 / 0</div></div>
-        <div class="kpi"><div class="kpi-label">Target CO Threshold (%)</div><input type="number" id="thresholdInput" value="60" min="40" max="100" onchange="loadStudents()" style="margin-top:6px; font-weight:700;" /></div>
-        <div class="kpi" style="display:flex; align-items:center; justify-content:center;"><button class="btn btn-dark" onclick="exportCSV()">⬇ Export NBA/NAAC CSV</button></div>
-      </div>
-
+      <!-- TABLE 2: CO-PO & PSO ARTICULATION MATRIX -->
       <div class="card">
-        <h3>Faculty Entry: Add / Update Student USN &amp; CO Marks</h3>
-        <div class="grid-7">
-          <div><label>Student USN *</label><input id="inUsn" placeholder="1AP25IS027" /></div>
-          <div><label>Student Name *</label><input id="inName" placeholder="Vismay" /></div>
-          <div><label>CO1 %</label><input id="inCo1" type="number" min="0" max="100" value="85" /></div>
-          <div><label>CO2 %</label><input id="inCo2" type="number" min="0" max="100" value="82" /></div>
-          <div><label>CO3 %</label><input id="inCo3" type="number" min="0" max="100" value="88" /></div>
-          <div><label>CO4 %</label><input id="inCo4" type="number" min="0" max="100" value="80" /></div>
-          <div><label>CO5 %</label><input id="inCo5" type="number" min="0" max="100" value="90" /></div>
-        </div>
-        <button class="btn btn-primary" style="margin-top:12px;" onclick="saveStudent()">Save Record to SQLite</button>
-      </div>
-
-      <div class="card">
-        <h3>Student CO1–CO5 Verification Table</h3>
-        <table class="data-table">
+        <h3>
+          <span>Table 2: CO–PO &amp; PSO Articulation Matrix (1 = Low, 2 = Medium, 3 = High, 0 = None)</span>
+          <button class="btn btn-dark btn-sm" onclick="exportFullNBAReport()">⬇ Download Official NBA CO–PO Report (CSV)</button>
+        </h3>
+        <table class="nba-table" id="matrixTable">
           <thead>
-            <tr><th>USN</th><th>Name</th><th>CO1</th><th>CO2</th><th>CO3</th><th>CO4</th><th>CO5</th><th>Avg</th><th>All CO1–CO5 Completed?</th><th>Action</th></tr>
+            <tr>
+              <th>CO #</th>
+              <th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th>
+              <th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th><th>PO12</th>
+              <th>PSO1</th><th>PSO2</th><th>PSO3</th>
+            </tr>
           </thead>
-          <tbody id="studentTableBody"></tbody>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+
+      <!-- FACULTY STUDENT MARKS ENTRY -->
+      <div class="card">
+        <h3>Faculty Entry: Add / Edit Student Assessment Marks (IA-1, IA-2, Assignment &amp; SEE)</h3>
+        <div class="grid-10">
+          <div><label>USN *</label><input id="inUsn" placeholder="1AP25IS027" /></div>
+          <div><label>Student Name *</label><input id="inName" placeholder="Vismay" /></div>
+          <div><label>IA1 Q1/2 (CO1/20)</label><input id="inIa1Q1" type="number" min="0" max="20" value="16" /></div>
+          <div><label>IA1 Q3/4 (CO2/20)</label><input id="inIa1Q3" type="number" min="0" max="20" value="15" /></div>
+          <div><label>IA1 Q5/6 (CO3/10)</label><input id="inIa1Q5" type="number" min="0" max="10" value="8" /></div>
+          <div><label>IA2 Q5/6 (CO3/10)</label><input id="inIa2Q5" type="number" min="0" max="10" value="8" /></div>
+          <div><label>IA2 Q1/2 (CO4/20)</label><input id="inIa2Q1" type="number" min="0" max="20" value="16" /></div>
+          <div><label>IA2 Q3/4 (CO5/20)</label><input id="inIa2Q3" type="number" min="0" max="20" value="17" /></div>
+          <div><label>Assign (CO1-5/25)</label><input id="inAssign" type="number" min="0" max="25" value="22" /></div>
+          <div><label>SEE Exam (/50)</label><input id="inSee" type="number" min="0" max="50" value="38" /></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="saveRecord()">Save Student Marks to SQLite</button>
+      </div>
+
+      <!-- TABLE 3: STUDENT ATTAINMENT TABLE (EXACT APSCE TEMPLATE) -->
+      <div class="card">
+        <h3>Table 3: Percentage of Students Attaining Course Outcomes (Target: ≥60% IA/Assign, ≥50% SEE)</h3>
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th rowspan="3">USN</th>
+              <th rowspan="3">Student Name</th>
+              <th colspan="6">IA TEST-1 (50 Marks)</th>
+              <th colspan="6">IA TEST-2 (50 Marks)</th>
+              <th colspan="2">Assignment (25M)</th>
+              <th colspan="2">University SEE (50M)</th>
+              <th rowspan="3">Action</th>
+            </tr>
+            <tr>
+              <th colspan="2">CO1 (≥12)</th><th colspan="2">CO2 (≥12)</th><th colspan="2">CO3 (≥6)</th>
+              <th colspan="2">CO3 (≥6)</th><th colspan="2">CO4 (≥12)</th><th colspan="2">CO5 (≥12)</th>
+              <th colspan="2">CO1–CO5 (≥15)</th>
+              <th colspan="2">CO1–CO5 (≥25)</th>
+            </tr>
+            <tr>
+              <th>M</th><th>Status</th><th>M</th><th>Status</th><th>M</th><th>Status</th>
+              <th>M</th><th>Status</th><th>M</th><th>Status</th><th>M</th><th>Status</th>
+              <th>M</th><th>Status</th><th>M</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="t3Body"></tbody>
+        </table>
+      </div>
+
+      <!-- TABLE 4 & TABLE 5 SIDE-BY-SIDE / STACKED -->
+      <div class="card">
+        <h3>
+          <span>Table 4: Direct (50% CIE + 50% SEE), Indirect (Course-End Survey) &amp; Final CO Attainment</span>
+          <div style="display:flex; gap:10px; align-items:center; font-size:0.8rem;">
+            <span>Indirect Survey Levels (CO1–CO5):</span>
+            <input id="ind1" type="number" step="0.1" min="0" max="3" value="3" style="width:52px;" onchange="recalculateAll()" />
+            <input id="ind2" type="number" step="0.1" min="0" max="3" value="3" style="width:52px;" onchange="recalculateAll()" />
+            <input id="ind3" type="number" step="0.1" min="0" max="3" value="3" style="width:52px;" onchange="recalculateAll()" />
+            <input id="ind4" type="number" step="0.1" min="0" max="3" value="2" style="width:52px;" onchange="recalculateAll()" />
+            <input id="ind5" type="number" step="0.1" min="0" max="3" value="3" style="width:52px;" onchange="recalculateAll()" />
+          </div>
+        </h3>
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th>CO</th>
+              <th>IA Attainment</th>
+              <th>Assignment Att.</th>
+              <th>CIE Attainment ((IA+Assign)/2)</th>
+              <th>SEE Attainment</th>
+              <th>Direct Attainment (0.5 CIE + 0.5 SEE)</th>
+              <th>Direct Level (0–3)</th>
+              <th>Indirect Survey (0–3)</th>
+              <th>Final CO Attainment (0.9 Direct + 0.1 Indirect)</th>
+            </tr>
+          </thead>
+          <tbody id="t4Body"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Table 5: Mapping of Final PO &amp; PSO Attainment (PO Att. = [Mapping Strength / 3] × Final CO Att.)</h3>
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th>CO</th><th>Final CO Att.</th>
+              <th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th>
+              <th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th><th>PO12</th>
+              <th>PSO1</th><th>PSO2</th><th>PSO3</th>
+            </tr>
+          </thead>
+          <tbody id="t5Body"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- TAB 02: APSCE OFFICIAL CIA QUESTION PAPER GENERATOR -->
+    <!-- ============================================================
+         TAB 02: APSCE OFFICIAL CIA QUESTION PAPER GENERATOR
+         ============================================================ -->
     <section id="tab-blooms" class="panel">
       <div class="card no-print">
         <h3>
-          <span>VTU 2025 Scheme DDCO — Exam Configuration &amp; Syllabus Input</span>
+          <span>VTU 2025 Scheme DDCO (1BCS303) — Exam Configuration &amp; Syllabus Input</span>
           <div style="display:flex; gap:10px;">
             <button class="btn btn-outline" onclick="toggleAnswers()">Show / Hide Answer Key</button>
             <button class="btn btn-dark" onclick="window.print()">🖨️ Print / Save Official PDF</button>
           </div>
         </h3>
 
-        <!-- VTU 2025 SCHEME DDCO PORTIONS / MODULE SELECTOR -->
         <div class="syllabus-box">
           <div class="syllabus-title">
             <span>📚 Step 1: Select VTU 2025 Scheme DDCO Syllabus Portions (Input for Question Generation)</span>
@@ -274,54 +282,19 @@
             </div>
           </div>
           <div class="mod-grid">
-            <label class="mod-card selected" id="card-m1">
-              <input type="checkbox" id="mod1" checked onchange="toggleModCard(1)" />
-              <strong>Module 1 (CO1)</strong><br/>Digital Logic, K-Maps, Quine-McCluskey, Combinational Circuits
-            </label>
-            <label class="mod-card selected" id="card-m2">
-              <input type="checkbox" id="mod2" checked onchange="toggleModCard(2)" />
-              <strong>Module 2 (CO2)</strong><br/>Adders, MUX, Decoders, Latches, Flip-Flops, Counters &amp; Registers
-            </label>
-            <label class="mod-card" id="card-m3">
-              <input type="checkbox" id="mod3" onchange="toggleModCard(3)" />
-              <strong>Module 3 (CO3)</strong><br/>Basic Structure of Computers, Addressing Modes, Instructions &amp; Stacks
-            </label>
-            <label class="mod-card" id="card-m4">
-              <input type="checkbox" id="mod4" onchange="toggleModCard(4)" />
-              <strong>Module 4 (CO4)</strong><br/>Input/Output Organization, Interrupts, DMA, Cache &amp; Virtual Memory
-            </label>
-            <label class="mod-card" id="card-m5">
-              <input type="checkbox" id="mod5" onchange="toggleModCard(5)" />
-              <strong>Module 5 (CO5)</strong><br/>Basic Processing Unit, Hardwired &amp; Microprogrammed Control, Pipelining
-            </label>
+            <label class="mod-card selected" id="card-m1"><input type="checkbox" id="mod1" checked onchange="toggleModCard(1)" /><strong>Module 1 (CO1)</strong><br/>Digital Logic, K-Maps, Quine-McCluskey, Combinational Circuits</label>
+            <label class="mod-card selected" id="card-m2"><input type="checkbox" id="mod2" checked onchange="toggleModCard(2)" /><strong>Module 2 (CO2)</strong><br/>Adders, MUX, Decoders, Latches, Flip-Flops, Counters &amp; Registers</label>
+            <label class="mod-card" id="card-m3"><input type="checkbox" id="mod3" onchange="toggleModCard(3)" /><strong>Module 3 (CO3)</strong><br/>Basic Structure of Computers, Addressing Modes, Instructions &amp; Stacks</label>
+            <label class="mod-card" id="card-m4"><input type="checkbox" id="mod4" onchange="toggleModCard(4)" /><strong>Module 4 (CO4)</strong><br/>Input/Output Organization, Interrupts, DMA, Cache &amp; Virtual Memory</label>
+            <label class="mod-card" id="card-m5"><input type="checkbox" id="mod5" onchange="toggleModCard(5)" /><strong>Module 5 (CO5)</strong><br/>Basic Processing Unit, Hardwired &amp; Microprogrammed Control, Pipelining</label>
           </div>
         </div>
 
         <div class="grid-4">
-          <div>
-            <label>Department</label>
-            <select id="ciaDept" onchange="renderPaper()">
-              <option value="Department of Information Science & Engineering">Department of Information Science &amp; Engineering</option>
-              <option value="Department of Computer Science & Engineering">Department of Computer Science &amp; Engineering</option>
-              <option value="Department of Mathematics">Department of Mathematics</option>
-            </select>
-          </div>
-          <div>
-            <label>Course Name &amp; Code (VTU 2025 Scheme)</label>
-            <input id="ciaCourse" value="Digital Design and Computer Organization (1BCS303)" oninput="renderPaper()" />
-          </div>
-          <div>
-            <label>Assessment Type</label>
-            <select id="ciaType" onchange="renderPaper()">
-              <option value="Continuous Internal Assessment - I">Continuous Internal Assessment - I</option>
-              <option value="Continuous Internal Assessment - II">Continuous Internal Assessment - II</option>
-              <option value="Continuous Internal Assessment - III">Continuous Internal Assessment - III</option>
-            </select>
-          </div>
-          <div>
-            <label>Subject Handled By (Faculty)</label>
-            <input id="ciaFaculty" value="Prof. Faculty Mentor, Dept. of ISE" oninput="renderPaper()" />
-          </div>
+          <div><label>Department</label><select id="ciaDept" onchange="renderPaper()"><option value="Department of Information Science & Engineering">Department of Information Science &amp; Engineering</option><option value="Department of Computer Science & Engineering">Department of Computer Science &amp; Engineering</option><option value="Department of Mathematics">Department of Mathematics</option></select></div>
+          <div><label>Course Name &amp; Code (VTU 2025 Scheme)</label><input id="ciaCourse" value="Digital Design and Computer Organization (1BCS303)" oninput="renderPaper()" /></div>
+          <div><label>Assessment Type</label><select id="ciaType" onchange="renderPaper()"><option value="Continuous Internal Assessment - I">Continuous Internal Assessment - I</option><option value="Continuous Internal Assessment - II">Continuous Internal Assessment - II</option><option value="Continuous Internal Assessment - III">Continuous Internal Assessment - III</option></select></div>
+          <div><label>Subject Handled By (Faculty)</label><input id="ciaFaculty" value="Prof. Faculty Mentor, Dept. of ISE" oninput="renderPaper()" /></div>
         </div>
 
         <div class="grid-4">
@@ -331,91 +304,36 @@
           <div><label>Specific Focus Topic (Optional)</label><input id="ciaKeyword" placeholder="e.g. Carry Look-Ahead Adder, Cache" /></div>
         </div>
 
-        <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:6px;">
-          <div style="display:flex; gap:10px; align-items:center;">
-            <button class="btn btn-primary" onclick="generateOfficialPaper()">⚡ Generate 50-Mark Paper from Selected Portions</button>
-            <span style="font-size:0.8rem; color:var(--muted);">Pattern: <strong>Q1/Q2</strong> (20M) &bull; <strong>Q3/Q4</strong> (20M) &bull; <strong>Q5/Q6</strong> (10M)</span>
-          </div>
-          <div style="display:flex; gap:8px; align-items:center; font-size:0.75rem;">
-            <span>Crest:</span><input type="file" accept="image/*" onchange="uploadCrest(event)" style="width:145px; padding:4px; font-size:0.72rem;" />
-            <span>Founder:</span><input type="file" accept="image/*" onchange="uploadFounder(event)" style="width:145px; padding:4px; font-size:0.72rem;" />
-          </div>
-        </div>
+        <button class="btn btn-primary" onclick="generateOfficialPaper()">⚡ Generate 50-Mark Paper from Selected Portions</button>
       </div>
 
-      <!-- A4 PRINTABLE EXAM SHEET (MATCHING OFFICIAL APSCE LAYOUT) -->
+      <!-- A4 PRINTABLE EXAM SHEET -->
       <div class="paper-wrapper">
         <div class="a4-sheet" id="a4Sheet">
-          <!-- Top Right USN Box -->
           <div class="usn-row">
-            <table class="usn-table">
-              <tr><td class="usn-label">USN</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
-            </table>
+            <table class="usn-table"><tr><td class="usn-label">USN</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
           </div>
-
-          <!-- 3-Column Header: Left APSCE Crest | Center College Title | Right Framed Founder Photo -->
           <div class="college-header-3col">
-            <div class="crest-box" id="crestContainer">
-              <img src="/aps_crest.jpeg" alt="APSCE Crest" onerror="this.style.display='none'; document.getElementById('fallbackCrest').style.display='block';" />
-              <svg id="fallbackCrest" style="display:none;" width="74" height="84" viewBox="0 0 120 135" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="60" cy="56" rx="44" ry="50" fill="#fff" stroke="#000" stroke-width="2.5"/>
-                <ellipse cx="60" cy="56" rx="26" ry="34" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                <path d="M60,34 Q67,44 60,52 Q53,44 60,34 Z" fill="#000"/>
-                <rect x="44" y="64" width="32" height="8" fill="#000"/>
-                <path d="M12,108 Q60,96 108,108 L104,124 Q60,112 16,124 Z" fill="#fff" stroke="#000" stroke-width="2"/>
-                <text x="60" y="116" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#000">A.P.S. COLLEGE OF ENGINEERING</text>
-              </svg>
-            </div>
-
+            <div class="crest-box"><img src="/aps_crest.jpeg" alt="APSCE Crest" /></div>
             <div class="college-center-text">
               <h1>APS COLLEGE OF ENGINEERING</h1>
-              <div class="sub">
-                Affiliated to VTU, Belagavi, Approved by AICTE, New Delhi, Accredited by NAAC &amp; NBA (ECE, CSE)<br/>
-                Anantha Gnana Gangothri Campus, Somanahalli, Kanakapura Road, Bengaluru - 560116
-              </div>
+              <div class="sub">Affiliated to VTU, Belagavi, Approved by AICTE, New Delhi, Accredited by NAAC &amp; NBA (ECE, CSE)<br/>Anantha Gnana Gangothri Campus, Somanahalli, Kanakapura Road, Bengaluru - 560116</div>
               <div class="dept" id="outDept">Department of Information Science &amp; Engineering</div>
             </div>
-
-            <div class="founder-box" id="founderContainer">
-              <img src="/aps_founder.jpeg" alt="Founder" onerror="this.parentElement.style.background='#f3f4f6';" />
-            </div>
+            <div class="founder-box"><img src="/aps_founder.jpeg" alt="Founder" /></div>
           </div>
-
           <table class="meta-table">
-            <tr>
-              <td style="width:68%;"><strong>Course Name and Code:</strong> <span id="outCourse">Digital Design and Computer Organization (1BCS303)</span></td>
-              <td style="width:32%; text-align:right;"><strong>Semester:</strong> <span id="outSem">III</span></td>
-            </tr>
-            <tr>
-              <td><strong>Date:</strong> <span id="outDate">09-12-2026</span></td>
-              <td style="text-align:right;"><strong>Time:</strong> <span id="outTimeOnly">9:30am to 11:00am</span></td>
-            </tr>
-            <tr>
-              <td><strong>Subject handled:</strong> <span id="outFaculty">Prof. Faculty Mentor, Dept. of ISE</span></td>
-              <td style="text-align:right;"><strong>Duration:</strong> <span id="outDuration">90 Minutes</span></td>
-            </tr>
-            <tr>
-              <td><strong>Max. Marks: 50</strong></td>
-              <td></td>
-            </tr>
+            <tr><td style="width:68%;"><strong>Course Name and Code:</strong> <span id="outCourse">Digital Design and Computer Organization (1BCS303)</span></td><td style="width:32%; text-align:right;"><strong>Semester:</strong> <span id="outSem">III</span></td></tr>
+            <tr><td><strong>Date:</strong> <span id="outDate">09-12-2026</span></td><td style="text-align:right;"><strong>Time:</strong> <span id="outTimeOnly">9:30am to 11:00am</span></td></tr>
+            <tr><td><strong>Subject handled:</strong> <span id="outFaculty">Prof. Faculty Mentor, Dept. of ISE</span></td><td style="text-align:right;"><strong>Duration:</strong> <span id="outDuration">90 Minutes</span></td></tr>
+            <tr><td><strong>Max. Marks: 50</strong></td><td></td></tr>
           </table>
-
           <div class="cia-banner" id="outType">Continuous Internal Assessment - I</div>
           <div class="note-bar">Note: Answer Q No 1 or 2, Q No 3 or 4, and Q No 5 or 6</div>
-
           <table class="cia-qtable">
-            <thead>
-              <tr>
-                <th style="width:8%;">Q.<br/>No.</th>
-                <th style="width:70%;">Questions</th>
-                <th style="width:8%;">Marks</th>
-                <th style="width:7%;">CO</th>
-                <th style="width:7%;">RBT<br/>Level</th>
-              </tr>
-            </thead>
+            <thead><tr><th style="width:8%;">Q.<br/>No.</th><th style="width:70%;">Questions</th><th style="width:8%;">Marks</th><th style="width:7%;">CO</th><th style="width:7%;">RBT<br/>Level</th></tr></thead>
             <tbody id="ciaQuestionBody"></tbody>
           </table>
-
           <div class="answer-box" id="answerKeyBox" style="display:none;">
             <strong>FACULTY EVALUATION SCHEME &amp; ANSWER KEY (CONFIDENTIAL):</strong>
             <div id="answerKeyList" style="margin-top:6px; line-height:1.5;"></div>
@@ -432,31 +350,218 @@
       document.getElementById('tab-' + tab).classList.add('active');
       btn.classList.add('active');
       const titles = {
-        obe: ['OBE CO1–CO5 Attainment & Verification Matrix', 'Course Outcome Attainment Tracker & Student Completion Verification'],
-        blooms: ['APSCE Official CIA Question Paper Generator', 'VTU 2025 Scheme DDCO Syllabus-Driven Assessment Builder']
+        obe: ['APSCE NBA / NAAC CO–PO Attainment Calculator', 'Official Direct (CIE + SEE) & Indirect Attainment Engine (Tables 2, 3, 4 & 5)'],
+        blooms: ['APSCE Official CIA Question Paper Generator', 'VTU 2025 Scheme DDCO (1BCS303) Syllabus-Driven Assessment Builder']
       };
       document.getElementById('pageTitle').textContent = titles[tab][0];
       document.getElementById('pageSub').textContent = titles[tab][1];
     }
 
-    function uploadCrest(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { document.getElementById('crestContainer').innerHTML = `<img src="${ev.target.result}" alt="APSCE Crest" />`; };
-      r.readAsDataURL(f);
+    // ============================================================
+    // NBA CO-PO MATRIX & ATTAINMENT CALCULATIONS (APSCE TEMPLATE)
+    // ============================================================
+    const defaultMatrix = [
+      [3,3,2,1,1,0,0,0,0,0,0,1, 2,1,1], // CO1
+      [3,3,3,1,2,0,0,0,0,0,0,1, 2,2,1], // CO2
+      [3,2,2,1,1,0,0,0,0,0,0,1, 2,1,1], // CO3
+      [3,3,2,2,1,0,0,0,0,0,0,1, 2,2,1], // CO4
+      [3,3,2,2,2,0,0,0,0,0,0,1, 3,2,1]  // CO5
+    ];
+    let cachedRecords = [];
+    let lastReportSummary = [];
+
+    function renderMatrixInputs() {
+      const tbody = document.getElementById('matrixBody');
+      tbody.innerHTML = "";
+      for (let r = 0; r < 5; r++) {
+        let cells = `<td><strong>CO${r+1}</strong></td>`;
+        for (let c = 0; c < 15; c++) {
+          cells += `<td><input class="matrix-input" id="m_${r}_${c}" type="number" min="0" max="3" value="${defaultMatrix[r][c]}" onchange="recalculateAll()" /></td>`;
+        }
+        tbody.innerHTML += `<tr>${cells}</tr>`;
+      }
     }
 
-    function uploadFounder(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { document.getElementById('founderContainer').innerHTML = `<img src="${ev.target.result}" alt="Founder" />`; };
-      r.readAsDataURL(f);
+    async function loadRecords() {
+      const res = await fetch('/api/obe-records');
+      const data = await res.json();
+      cachedRecords = data.records;
+      recalculateAll();
     }
 
+    function recalculateAll() {
+      const tbody = document.getElementById('t3Body');
+      tbody.innerHTML = "";
+      const N = cachedRecords.length || 1;
+      let yesCounts = { co1:0, co2:0, co3_1:0, co3_2:0, co4:0, co5:0, assign:0, see:0 };
+
+      cachedRecords.forEach(r => {
+        const y1 = r.ia1_q1 >= 12; if (y1) yesCounts.co1++;
+        const y2 = r.ia1_q3 >= 12; if (y2) yesCounts.co2++;
+        const y3a = r.ia1_q5 >= 6; if (y3a) yesCounts.co3_1++;
+        const y3b = r.ia2_q5 >= 6; if (y3b) yesCounts.co3_2++;
+        const y4 = r.ia2_q1 >= 12; if (y4) yesCounts.co4++;
+        const y5 = r.ia2_q3 >= 12; if (y5) yesCounts.co5++;
+        const ya = r.assign_m >= 15; if (ya) yesCounts.assign++;
+        const ys = r.see_m >= 25; if (ys) yesCounts.see++;
+
+        const badge = ok => ok ? `<td class="yes-cell">YES</td>` : `<td class="no-cell">NO</td>`;
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${r.usn}</strong></td>
+            <td class="left">${r.name}</td>
+            <td>${r.ia1_q1}</td>${badge(y1)}
+            <td>${r.ia1_q3}</td>${badge(y2)}
+            <td>${r.ia1_q5}</td>${badge(y3a)}
+            <td>${r.ia2_q5}</td>${badge(y3b)}
+            <td>${r.ia2_q1}</td>${badge(y4)}
+            <td>${r.ia2_q3}</td>${badge(y5)}
+            <td>${r.assign_m}</td>${badge(ya)}
+            <td>${r.see_m}</td>${badge(ys)}
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick='editRecord(${JSON.stringify(r)})'>Edit</button>
+              <button class="btn btn-outline btn-sm" onclick="deleteRecord('${r.usn}')" style="color:#b91c1c;">Del</button>
+            </td>
+          </tr>`;
+      });
+
+      // Summary YES / Attainment Row
+      const attIA = [
+        yesCounts.co1 / N,
+        yesCounts.co2 / N,
+        ((yesCounts.co3_1 / N) + (yesCounts.co3_2 / N)) / 2,
+        yesCounts.co4 / N,
+        yesCounts.co5 / N
+      ];
+      const attAssign = yesCounts.assign / N;
+      const attSEE = yesCounts.see / N;
+
+      tbody.innerHTML += `
+        <tr class="summary-row">
+          <td colspan="2">YES Count (Total: ${cachedRecords.length})</td>
+          <td colspan="2">${yesCounts.co1} (${(attIA[0]*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.co2} (${(attIA[1]*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.co3_1} (${((yesCounts.co3_1/N)*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.co3_2} (${((yesCounts.co3_2/N)*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.co4} (${(attIA[3]*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.co5} (${(attIA[4]*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.assign} (${(attAssign*100).toFixed(1)}%)</td>
+          <td colspan="2">${yesCounts.see} (${(attSEE*100).toFixed(1)}%)</td>
+          <td></td>
+        </tr>`;
+
+      // Table 4: Direct, Indirect, Final CO Attainment
+      const t4 = document.getElementById('t4Body');
+      const t5 = document.getElementById('t5Body');
+      t4.innerHTML = ""; t5.innerHTML = "";
+      lastReportSummary = [];
+      let poSums = Array(15).fill(0);
+      let poCounts = Array(15).fill(0);
+
+      for (let i = 0; i < 5; i++) {
+        const cie = (attIA[i] + attAssign) / 2;
+        const direct = (0.5 * cie) + (0.5 * attSEE);
+        const level = direct >= 0.7 ? 3 : (direct >= 0.6 ? 2 : (direct >= 0.5 ? 1 : 0));
+        const indirect = Number(document.getElementById('ind' + (i+1)).value || 3);
+        const finalAtt = (0.9 * level) + (0.1 * indirect);
+        lastReportSummary.push({ co: `CO${i+1}`, cie, attSEE, direct, level, indirect, finalAtt });
+
+        t4.innerHTML += `
+          <tr>
+            <td><strong>CO${i+1}</strong></td>
+            <td>${attIA[i].toFixed(2)}</td>
+            <td>${attAssign.toFixed(2)}</td>
+            <td>${cie.toFixed(2)}</td>
+            <td>${attSEE.toFixed(2)}</td>
+            <td><strong>${direct.toFixed(2)}</strong></td>
+            <td><strong>Level ${level}</strong></td>
+            <td>${indirect.toFixed(1)}</td>
+            <td class="yes-cell">${finalAtt.toFixed(2)}</td>
+          </tr>`;
+
+        let poCells = `<td><strong>CO${i+1}</strong></td><td><strong>${finalAtt.toFixed(2)}</strong></td>`;
+        for (let c = 0; c < 15; c++) {
+          const strength = Number(document.getElementById(`m_${i}_${c}`).value || 0);
+          if (strength > 0) {
+            const poVal = (strength / 3) * finalAtt;
+            poSums[c] += poVal;
+            poCounts[c] += 1;
+            poCells += `<td>${poVal.toFixed(2)}</td>`;
+          } else {
+            poCells += `<td>-</td>`;
+          }
+        }
+        t5.innerHTML += `<tr>${poCells}</tr>`;
+      }
+
+      // Average PO Attainment row
+      let avgCells = `<td colspan="2"><strong>Average PO / PSO Attainment</strong></td>`;
+      for (let c = 0; c < 15; c++) {
+        avgCells += `<td><strong>${poCounts[c] > 0 ? (poSums[c] / poCounts[c]).toFixed(2) : '-'}</strong></td>`;
+      }
+      t5.innerHTML += `<tr class="summary-row">${avgCells}</tr>`;
+    }
+
+    function editRecord(r) {
+      document.getElementById('inUsn').value = r.usn;
+      document.getElementById('inName').value = r.name;
+      document.getElementById('inIa1Q1').value = r.ia1_q1;
+      document.getElementById('inIa1Q3').value = r.ia1_q3;
+      document.getElementById('inIa1Q5').value = r.ia1_q5;
+      document.getElementById('inIa2Q5').value = r.ia2_q5;
+      document.getElementById('inIa2Q1').value = r.ia2_q1;
+      document.getElementById('inIa2Q3').value = r.ia2_q3;
+      document.getElementById('inAssign').value = r.assign_m;
+      document.getElementById('inSee').value = r.see_m;
+      document.getElementById('inIa1Q1').focus();
+    }
+
+    async function saveRecord() {
+      const payload = {
+        usn: document.getElementById('inUsn').value.trim().toUpperCase(),
+        name: document.getElementById('inName').value.trim(),
+        ia1_q1: Number(document.getElementById('inIa1Q1').value),
+        ia1_q3: Number(document.getElementById('inIa1Q3').value),
+        ia1_q5: Number(document.getElementById('inIa1Q5').value),
+        ia2_q5: Number(document.getElementById('inIa2Q5').value),
+        ia2_q1: Number(document.getElementById('inIa2Q1').value),
+        ia2_q3: Number(document.getElementById('inIa2Q3').value),
+        assign_m: Number(document.getElementById('inAssign').value),
+        see_m: Number(document.getElementById('inSee').value)
+      };
+      if (!payload.usn || !payload.name) return alert("Enter Student USN and Name.");
+      await fetch('/api/obe-records', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      loadRecords();
+    }
+
+    async function deleteRecord(usn) {
+      await fetch(`/api/obe-records/${usn}`, { method: 'DELETE' });
+      loadRecords();
+    }
+
+    function exportFullNBAReport() {
+      let csv = "APS COLLEGE OF ENGINEERING - NBA CO-PO ATTAINMENT REPORT (1BCS303)\n\n";
+      csv += "USN,Name,IA1_CO1,IA1_CO2,IA1_CO3,IA2_CO3,IA2_CO4,IA2_CO5,Assignment,SEE\n";
+      cachedRecords.forEach(r => {
+        csv += `${r.usn},${r.name},${r.ia1_q1},${r.ia1_q3},${r.ia1_q5},${r.ia2_q5},${r.ia2_q1},${r.ia2_q3},${r.assign_m},${r.see_m}\n`;
+      });
+      csv += "\nCO,CIE_Attainment,SEE_Attainment,Direct_Attainment,Level,Indirect_Survey,Final_CO_Attainment\n";
+      lastReportSummary.forEach(s => {
+        csv += `${s.co},${s.cie.toFixed(2)},${s.attSEE.toFixed(2)},${s.direct.toFixed(2)},${s.level},${s.indirect},${s.finalAtt.toFixed(2)}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = "APSCE_1BCS303_NBA_COPO_Attainment.csv";
+      a.click();
+    }
+
+    // ============================================================
+    // TAB 02: VTU 2025 SCHEME 1BCS303 CIA QUESTION PAPER GENERATOR
+    // ============================================================
     function toggleModCard(m) {
       const cb = document.getElementById('mod' + m);
-      const card = document.getElementById('card-m' + m);
-      card.classList.toggle('selected', cb.checked);
+      document.getElementById('card-m' + m).classList.toggle('selected', cb.checked);
     }
 
     function presetCIA(ciaNum) {
@@ -477,7 +582,6 @@
       generateOfficialPaper();
     }
 
-    // COMPLETE VTU 2025 SCHEME DDCO QUESTION BANK (MODULES 1 TO 5 / CO1 TO CO5)
     const vtu2025Bank = {
       1: [
         { co: "CO1", q: "Simplify the Boolean function F(A,B,C,D) = Σm(0,1,2,5,8,9,10) + d(3,7,11) using Karnaugh Map and realize using basic gates.", m: 6, rbt: "L3", ans: "F = B'D' + B'C' + A'C'D; draw 2-level AND-OR logic." },
@@ -545,12 +649,8 @@
       for (let i = 1; i <= 5; i++) {
         if (document.getElementById('mod' + i).checked) selectedMods.push(i);
       }
-      if (selectedMods.length === 0) {
-        alert("Please select at least one VTU 2025 Scheme DDCO Module!");
-        return;
-      }
+      if (selectedMods.length === 0) return alert("Select at least one VTU 2025 Scheme DDCO Module!");
 
-      // Build question pools from selected VTU 2025 Scheme modules
       const modA = selectedMods[0];
       const modB = selectedMods.length > 1 ? selectedMods[1] : selectedMods[0];
       const modC = selectedMods.length > 2 ? selectedMods[2] : modB;
@@ -564,11 +664,7 @@
 
       const kw = document.getElementById('ciaKeyword').value.trim();
       if (kw) {
-        q1[0] = {
-          co: `CO${modA}`,
-          q: `Analyze and design a digital architecture module incorporating ${kw} as per VTU 2025 Scheme DDCO syllabus, with neat diagram and truth/timing table.`,
-          m: 6, rbt: "L4", ans: `Define specifications for ${kw}, derive logic/control equations, and draw complete block diagram.`
-        };
+        q1[0] = { co: `CO${modA}`, q: `Analyze and design a digital architecture module incorporating ${kw} as per VTU 2025 Scheme 1BCS303 syllabus, with neat diagram and truth/timing table.`, m: 6, rbt: "L4", ans: `Define specifications for ${kw}, derive logic/control equations, and draw complete block diagram.` };
       }
 
       const blocks = [
@@ -596,81 +692,9 @@
       box.style.display = box.style.display === 'none' ? 'block' : 'none';
     }
 
-    async function loadStudents() {
-      const threshold = Number(document.getElementById('thresholdInput').value || 60);
-      const res = await fetch(`/api/students?threshold=${threshold}`);
-      const data = await res.json();
-      const tbody = document.getElementById('studentTableBody');
-      tbody.innerHTML = "";
-      let passed = 0;
-
-      data.students.forEach(s => {
-        const pending = [];
-        if (s.co1 < threshold) pending.push("CO1");
-        if (s.co2 < threshold) pending.push("CO2");
-        if (s.co3 < threshold) pending.push("CO3");
-        if (s.co4 < threshold) pending.push("CO4");
-        if (s.co5 < threshold) pending.push("CO5");
-        const isCleared = pending.length === 0;
-        if (isCleared) passed++;
-        const badge = isCleared ? `<span class="badge-yes">Yes ✓ (All 5 COs)</span>` : `<span class="badge-no">No ✗ (Pending: ${pending.join(', ')})</span>`;
-
-        tbody.innerHTML += `
-          <tr>
-            <td><strong>${s.usn}</strong></td><td>${s.name}</td>
-            <td>${s.co1}%</td><td>${s.co2}%</td><td>${s.co3}%</td><td>${s.co4}%</td><td>${s.co5}%</td>
-            <td><strong>${s.average}%</strong></td><td>${badge}</td>
-            <td style="white-space:nowrap;">
-              <button class="btn btn-outline btn-sm" onclick="editStudent('${s.usn}', '${s.name.replace(/'/g, "\\'")}', ${s.co1}, ${s.co2}, ${s.co3}, ${s.co4}, ${s.co5})" style="margin-right:6px;">Edit</button>
-              <button class="btn btn-outline btn-sm" onclick="deleteStudent('${s.usn}')" style="color:#b91c1c; border-color:#fecaca;">Delete</button>
-            </td>
-          </tr>`;
-      });
-
-      document.getElementById('kpiTotal').textContent = data.students.length;
-      document.getElementById('kpiPassed').textContent = `${passed} / ${data.students.length}`;
-    }
-
-    function editStudent(usn, name, co1, co2, co3, co4, co5) {
-      document.getElementById('inUsn').value = usn;
-      document.getElementById('inName').value = name;
-      document.getElementById('inCo1').value = co1;
-      document.getElementById('inCo2').value = co2;
-      document.getElementById('inCo3').value = co3;
-      document.getElementById('inCo4').value = co4;
-      document.getElementById('inCo5').value = co5;
-      document.getElementById('inCo1').focus();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function saveStudent() {
-      const payload = {
-        usn: document.getElementById('inUsn').value.trim().toUpperCase(),
-        name: document.getElementById('inName').value.trim(),
-        semester: "3rd Sem ISE",
-        co1: Number(document.getElementById('inCo1').value),
-        co2: Number(document.getElementById('inCo2').value),
-        co3: Number(document.getElementById('inCo3').value),
-        co4: Number(document.getElementById('inCo4').value),
-        co5: Number(document.getElementById('inCo5').value)
-      };
-      if (!payload.usn || !payload.name) return alert("Enter both Student USN and Name.");
-      await fetch('/api/students', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      loadStudents();
-    }
-
-    async function deleteStudent(usn) {
-      await fetch(`/api/students/${usn}`, { method: 'DELETE' });
-      loadStudents();
-    }
-
-    function exportCSV() {
-      const threshold = Number(document.getElementById('thresholdInput').value || 60);
-      window.location.href = `/api/export-csv?threshold=${threshold}`;
-    }
-
+    renderMatrixInputs();
+    loadRecords();
     generateOfficialPaper();
-    loadStudents();
   </script>
 </body>
 </html>
