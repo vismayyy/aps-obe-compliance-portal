@@ -92,7 +92,16 @@
     .cia-qtable th, .scheme-table th { border: 1.2px solid #000; padding: 6px 8px; text-align: center; font-weight: bold; background: #f3f4f6; }
     .cia-qtable td, .scheme-table td { border: 1.2px solid #000; padding: 7px 9px; vertical-align: top; line-height: 1.4; }
     .cia-qtable td.center { text-align: center; font-weight: bold; }
-    .or-row td { text-align: center; font-weight: bold; padding: 4px; background: #f3f4f6; letter-spacing: 1px; }
+        .or-row td { text-align: center; font-weight: bold; padding: 4px; background: #f3f4f6; letter-spacing: 1px; }
+    .pair-divider td {
+      border-left: none !important;
+      border-right: none !important;
+      border-top: 2px dashed #000 !important;
+      border-bottom: 2px dashed #000 !important;
+      background: #ffffff !important;
+      height: 10px;
+      padding: 0 !important;
+    }
 
     /* Inline Edit Mode Highlight */
     .edit-mode-active [contenteditable="true"] {
@@ -860,7 +869,9 @@
 
       const blocks = [
         { num: "1", items: q1 }, { or: true }, { num: "2", items: q2 },
+        { divider: true },
         { num: "3", items: q3 }, { or: true }, { num: "4", items: q4 },
+        { divider: true },
         { num: "5", items: q5 }, { or: true }, { num: "6", items: q6 }
       ];
 
@@ -878,6 +889,11 @@
         if (b.or) {
           tbody.innerHTML += `<tr class="or-row"><td colspan="5">OR</td></tr>`;
           schemeBody.innerHTML += `<tr class="or-row"><td colspan="6">OR</td></tr>`;
+          return;
+        }
+        if (b.divider) {
+          tbody.innerHTML += `<tr class="pair-divider"><td colspan="5"></td></tr>`;
+          schemeBody.innerHTML += `<tr class="pair-divider"><td colspan="6"></td></tr>`;
           return;
         }
         b.items.forEach((item, idx) => {
