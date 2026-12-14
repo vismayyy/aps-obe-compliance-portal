@@ -208,11 +208,15 @@
       </div>
 
       <div class="card">
-        <h3>Table 3: Percentage of Students Attaining Course Outcomes (Target: ≥60% IA/Assign, ≥50% SEE)</h3>
-        <div style="background:#f0fdfa; border-left:4px solid #0f766e; padding:10px 14px; border-radius:6px; margin-bottom:12px; font-size:0.8rem; color:#134e4a; line-height:1.5;">
-          <strong>NBA YES / NO Confirmation Formula:</strong> <code>Status = IF(Marks_Scored &ge; (Target_% &times; Max_Marks), "YES", "NO")</code><br/>
-          • <strong>IA-1 &amp; IA-2 (Target &ge; 60%):</strong> CO1/CO2/CO4/CO5 &ge; 12/20 (<code>IF(M&ge;12,"YES","NO")</code>) &nbsp;|&nbsp; CO3 &ge; 6/10 (<code>IF(M&ge;6,"YES","NO")</code>)<br/>
-          • <strong>Assignment (Target &ge; 60%):</strong> &ge; 15/25 (<code>IF(M&ge;15,"YES","NO")</code>) &nbsp;|&nbsp; <strong>University SEE (Target &ge; 50%):</strong> &ge; 25/50 (<code>IF(M&ge;25,"YES","NO")</code>)
+        <h3>
+          <span>Table 3: Percentage of Students Attaining Course Outcomes (Target: ≥60% IA/Assign, ≥50% SEE)</span>
+          <button class="btn btn-outline btn-sm" onclick="const el=document.getElementById('formulaDrawer'); el.style.display=el.style.display==='none'?'block':'none';">ℹ️ Formula Rule</button>
+        </h3>
+        <div id="formulaDrawer" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-left:3px solid #0f766e; padding:8px 12px; border-radius:6px; margin-bottom:12px; font-size:0.78rem; color:#334155; line-height:1.45;">
+          <strong>NBA YES / NO Rule:</strong> <code>IF(Marks &ge; Target_% &times; Max_Marks, "YES", "NO")</code> &nbsp;•&nbsp;
+          <strong>IA (60%):</strong> CO1/CO2/CO4/CO5 &ge; 12/20, CO3 &ge; 6/10 &nbsp;•&nbsp;
+          <strong>Assign (60%):</strong> &ge; 15/25 &nbsp;•&nbsp;
+          <strong>SEE (50%):</strong> &ge; 25/50
         </div>
         <table class="nba-table">
           <thead>
