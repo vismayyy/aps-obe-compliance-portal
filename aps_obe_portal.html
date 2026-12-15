@@ -121,6 +121,7 @@
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
   <aside class="sidebar no-print">
@@ -544,7 +545,8 @@
       <div class="card">
         <h3>
           <span>2. Student Master Directory (Semester &amp; Academic Year-Wise)</span>
-          <div style="display:flex; gap:8px; align-items:center;">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="downloadStudentExcelTemplate()">⬇ Sample Excel Template (.xlsx)</button>
             <select id="filterStuYear" style="width:120px;" onchange="renderStudentsMaster()">
               <option value="ALL">All Years</option>
               <option value="2025-26">2025-26</option>
@@ -559,6 +561,20 @@
             </select>
           </div>
         </h3>
+
+        <!-- BULK EXCEL / CSV STUDENT UPLOAD BAR -->
+        <div style="background:#f0fdfa; border:1.5px dashed #0f766e; border-radius:8px; padding:12px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:0.84rem; font-weight:700; color:#0f766e;">📊 Bulk Import Students from Excel / CSV (.xlsx, .xls, .csv)</div>
+            <div style="font-size:0.76rem; color:#134e4a; margin-top:2px;">
+              Upload any semester's student list (columns: <strong>USN, Name</strong>, and optional <strong>Semester, Academic Year, Section</strong>). Automatically extracts all rows &amp; filters to the uploaded semester!
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="file" id="studentExcelInput" accept=".xlsx,.xls,.csv" style="width:230px; background:#fff; padding:5px; font-size:0.78rem;" onchange="handleStudentExcelUpload(event)" />
+          </div>
+        </div>
+        <div id="excelUploadStatus" style="display:none; background:#dcfce7; color:#166534; border:1px solid #86efac; padding:8px 12px; border-radius:6px; font-size:0.8rem; font-weight:600; margin-bottom:12px;"></div>
 
         <div style="display:grid; grid-template-columns: 1.2fr 1.8fr 0.9fr 1fr 0.7fr auto; gap:10px; align-items:end; margin-bottom:14px;">
           <div><label>Student USN *</label><input id="stuUsn" placeholder="1AP25IS030" /></div>
@@ -1513,6 +1529,119 @@
       await fetch(`/api/subjects/${encodeURIComponent(code)}`, { method: 'DELETE' });
       await loadSubjectsAndSyncSelectors();
       renderSubjectsMaster();
+    }
+
+
+    function normalizeSemesterValue(rawSem, fallbackSem) {
+      if (!rawSem && rawSem !== 0) return fallbackSem;
+      const s = String(rawSem).trim().toUpperCase().replace(/^SEM(ESTER)?\s*[-:]?\s*/i, '');
+      const map = {
+        '1': 'I', '1ST': 'I', 'I': 'I',
+        '2': 'II', '2ND': 'II', 'II': 'II',
+        '3': 'III', '3RD': 'III', 'III': 'III',
+        '4': 'IV', '4TH': 'IV', 'IV': 'IV',
+        '5': 'V', '5TH': 'V', 'V': 'V',
+        '6': 'VI', '6TH': 'VI', 'VI': 'VI',
+        '7': 'VII', '7TH': 'VII', 'VII': 'VII',
+        '8': 'VIII', '8TH': 'VIII', 'VIII': 'VIII'
+      };
+      return map[s] || fallbackSem;
+    }
+
+    function downloadStudentExcelTemplate() {
+      if (typeof XLSX === 'undefined') return alert('Excel library still loading, please try again in a second.');
+      const sampleRows = [
+        { "USN": "1AP25IS001", "Student Name": "Abhishek", "Semester": "III", "Academic Year": "2026-27", "Section": "A" },
+        { "USN": "1AP25IS016", "Student Name": "Preetham M P", "Semester": "III", "Academic Year": "2026-27", "Section": "A" },
+        { "USN": "1AP25IS017", "Student Name": "Preetham P", "Semester": "III", "Academic Year": "2026-27", "Section": "A" },
+        { "USN": "1AP25IS027", "Student Name": "Vismay", "Semester": "III", "Academic Year": "2026-27", "Section": "A" }
+      ];
+      const ws = XLSX.utils.json_to_sheet(sampleRows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Students_Master");
+      XLSX.writeFile(wb, "APSCE_Student_Master_Template.xlsx");
+    }
+
+    async function handleStudentExcelUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (typeof XLSX === 'undefined') return alert('Excel parser not loaded yet. Refresh and try again.');
+
+      const statusBox = document.getElementById('excelUploadStatus');
+      statusBox.style.display = 'block';
+      statusBox.style.background = '#fef3c7';
+      statusBox.style.color = '#92400e';
+      statusBox.textContent = `⏳ Reading "${file.name}" and extracting student records...`;
+
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+        if (!rows || rows.length === 0) {
+          statusBox.style.background = '#fee2e2';
+          statusBox.style.color = '#991b1b';
+          statusBox.textContent = '⚠️ The uploaded Excel sheet appears to be empty.';
+          return;
+        }
+
+        const defaultSem = document.getElementById('stuSem').value || 'III';
+        const defaultYear = document.getElementById('stuYear').value || '2026-27';
+        const defaultSec = document.getElementById('stuSec').value.trim().toUpperCase() || 'A';
+
+        let importedCount = 0;
+        let detectedSems = new Set();
+
+        for (const row of rows) {
+          // Match flexible column headers (case-insensitive)
+          const normRow = {};
+          Object.keys(row).forEach(k => { normRow[k.trim().toLowerCase()] = row[k]; });
+
+          const rawUsn = normRow['usn'] || normRow['university seat number'] || normRow['roll no'] || normRow['reg no'] || normRow['student usn'] || '';
+          const rawName = normRow['student name'] || normRow['name'] || normRow['full name'] || normRow['student full name'] || '';
+          const rawSem = normRow['semester'] || normRow['sem'] || '';
+          const rawYear = normRow['academic year'] || normRow['year'] || normRow['batch'] || '';
+          const rawSec = normRow['section'] || normRow['sec'] || defaultSec;
+
+          const usn = String(rawUsn).trim().toUpperCase();
+          const name = String(rawName).trim();
+          if (!usn || !name) continue;
+
+          const sem = normalizeSemesterValue(rawSem, defaultSem);
+          const year = String(rawYear).trim() || defaultYear;
+          const section = String(rawSec).trim().toUpperCase() || 'A';
+
+          detectedSems.add(sem);
+          await fetch('/api/students', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usn, name, semester: sem, academic_year: year, section })
+          });
+          importedCount++;
+        }
+
+        await loadStudentsMaster();
+        await loadSubMarksTable();
+
+        // Automatically switch the Semester filter to the uploaded semester so the faculty immediately sees those students!
+        if (detectedSems.size === 1) {
+          const uploadedSem = [...detectedSems][0];
+          document.getElementById('filterStuSem').value = uploadedSem;
+          document.getElementById('stuSem').value = uploadedSem;
+          renderStudentsMaster();
+        }
+
+        statusBox.style.background = '#dcfce7';
+        statusBox.style.color = '#166534';
+        const semListText = [...detectedSems].map(s => 'Sem ' + s).join(', ');
+        statusBox.textContent = `✅ Extracted & saved ${importedCount} students from "${file.name}" (${semListText || 'Sem ' + defaultSem})!`;
+        event.target.value = '';
+      } catch (err) {
+        statusBox.style.background = '#fee2e2';
+        statusBox.style.color = '#991b1b';
+        statusBox.textContent = '❌ Error reading Excel file: ' + err.message;
+      }
     }
 
     async function loadStudentsMaster() {
