@@ -215,23 +215,6 @@
       </div>
 
       <div class="card">
-        <h3>Faculty Entry: Add / Edit Student Assessment Marks (IA-1, IA-2, Assignment &amp; SEE)</h3>
-        <div class="grid-10">
-          <div><label>USN *</label><input id="inUsn" placeholder="1AP25IS027" /></div>
-          <div><label>Student Name *</label><input id="inName" placeholder="Vismay" /></div>
-          <div><label>IA1 Q1/2 (CO1/20)</label><input id="inIa1Q1" type="number" min="0" max="20" value="16" /></div>
-          <div><label>IA1 Q3/4 (CO2/20)</label><input id="inIa1Q3" type="number" min="0" max="20" value="15" /></div>
-          <div><label>IA1 Q5/6 (CO3/10)</label><input id="inIa1Q5" type="number" min="0" max="10" value="8" /></div>
-          <div><label>IA2 Q5/6 (CO3/10)</label><input id="inIa2Q5" type="number" min="0" max="10" value="8" /></div>
-          <div><label>IA2 Q1/2 (CO4/20)</label><input id="inIa2Q1" type="number" min="0" max="20" value="16" /></div>
-          <div><label>IA2 Q3/4 (CO5/20)</label><input id="inIa2Q3" type="number" min="0" max="20" value="17" /></div>
-          <div><label>Assign (CO1-5/25)</label><input id="inAssign" type="number" min="0" max="25" value="22" /></div>
-          <div><label>SEE Exam (/50)</label><input id="inSee" type="number" min="0" max="50" value="38" /></div>
-        </div>
-        <button class="btn btn-primary" style="margin-top:12px;" onclick="saveRecord()">Save Student Marks to SQLite</button>
-      </div>
-
-      <div class="card">
         <h3>
           <span>Table 3: Percentage of Students Attaining Course Outcomes (Target: ≥60% IA/Assign, ≥50% SEE)</span>
           <button class="btn btn-outline btn-sm" onclick="const el=document.getElementById('formulaDrawer'); el.style.display=el.style.display==='none'?'block':'none';">ℹ️ Formula Rule</button>
@@ -651,6 +634,23 @@
               Auto-Computed CO Totals → CO1: 16/20 | CO2: 15/20 | CO3(IA1): 8/10 | CO3(IA2): 8/10 | CO4: 16/20 | CO5: 17/20
             </div>
             <button class="btn btn-primary" onclick="saveSubQuestionMarks()">💾 Save Sub-Question Marks &amp; Sync to CO–PO</button>
+          </div>
+        </div>
+
+        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 14px; margin-bottom:16px;">
+          <div style="font-size:0.8rem; font-weight:700; color:#92400e; margin-bottom:8px;">
+            ⚡ Quick Direct CO Marks Entry (Optional — if entering CO totals directly without a/b/c split for selected student &amp; subject)
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(8, 1fr) auto; gap:8px; align-items:end;">
+            <div><label>IA1 CO1 (/20)</label><input id="qd_ia1_co1" type="number" step="0.5" min="0" max="20" value="16" /></div>
+            <div><label>IA1 CO2 (/20)</label><input id="qd_ia1_co2" type="number" step="0.5" min="0" max="20" value="15" /></div>
+            <div><label>IA1 CO3 (/10)</label><input id="qd_ia1_co3" type="number" step="0.5" min="0" max="10" value="8" /></div>
+            <div><label>IA2 CO3 (/10)</label><input id="qd_ia2_co3" type="number" step="0.5" min="0" max="10" value="8" /></div>
+            <div><label>IA2 CO4 (/20)</label><input id="qd_ia2_co4" type="number" step="0.5" min="0" max="20" value="16" /></div>
+            <div><label>IA2 CO5 (/20)</label><input id="qd_ia2_co5" type="number" step="0.5" min="0" max="20" value="17" /></div>
+            <div><label>Assign (/25)</label><input id="qd_assign" type="number" step="0.5" min="0" max="25" value="22" /></div>
+            <div><label>SEE (/50)</label><input id="qd_see" type="number" step="0.5" min="0" max="50" value="38" /></div>
+            <div><button class="btn btn-dark" onclick="saveQuickDirectMarks()">Save Direct Totals</button></div>
           </div>
         </div>
 
@@ -1440,8 +1440,24 @@
 
       const tbody = document.getElementById('subMarksLedgerBody');
       tbody.innerHTML = '';
+      let sums = { ia1_co1:0, ia1_co2:0, ia1_co3:0, ia2_co3:0, ia2_co4:0, ia2_co5:0, assign_m:0, see_m:0 };
+      let cnt = 0;
+
       currentSubMarksRows.forEach(r => {
         const s = r.sub_json || {};
+        const hasMarks = r.ia1_co1 !== null && r.ia1_co1 !== undefined;
+        if (hasMarks) {
+          sums.ia1_co1 += Number(r.ia1_co1 || 0);
+          sums.ia1_co2 += Number(r.ia1_co2 || 0);
+          sums.ia1_co3 += Number(r.ia1_co3 || 0);
+          sums.ia2_co3 += Number(r.ia2_co3 || 0);
+          sums.ia2_co4 += Number(r.ia2_co4 || 0);
+          sums.ia2_co5 += Number(r.ia2_co5 || 0);
+          sums.assign_m += Number(r.assign_m || 0);
+          sums.see_m += Number(r.see_m || 0);
+          cnt++;
+        }
+
         const fmt3 = (a, b, c, tot) => tot !== null && tot !== undefined
           ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#57534e;">(${a ?? 0}+${b ?? 0}+${c ?? 0})</span>`
           : '<span style="color:#9ca3af;">—</span>';
@@ -1465,6 +1481,24 @@
             <td><button class="btn btn-outline btn-sm" onclick="selectStudentForSubMarks('${r.usn}')">Enter / Edit</button></td>
           </tr>`;
       });
+
+      const avg = v => cnt > 0 ? (v / cnt).toFixed(2) : '0.00';
+      const avgIA1Total = cnt > 0 ? ((sums.ia1_co1 + sums.ia1_co2 + sums.ia1_co3) / cnt).toFixed(2) : '0.00';
+      const avgIA2Total = cnt > 0 ? ((sums.ia2_co3 + sums.ia2_co4 + sums.ia2_co5) / cnt).toFixed(2) : '0.00';
+
+      tbody.innerHTML += `
+        <tr class="summary-row" style="background:#f0fdfa;">
+          <td colspan="3"><strong>Class Average (${cnt} Students) • IA-1 Avg: ${avgIA1Total}/50 | IA-2 Avg: ${avgIA2Total}/50</strong></td>
+          <td><strong>${avg(sums.ia1_co1)}</strong></td>
+          <td><strong>${avg(sums.ia1_co2)}</strong></td>
+          <td><strong>${avg(sums.ia1_co3)}</strong></td>
+          <td><strong>${avg(sums.ia2_co3)}</strong></td>
+          <td><strong>${avg(sums.ia2_co4)}</strong></td>
+          <td><strong>${avg(sums.ia2_co5)}</strong></td>
+          <td><strong>${avg(sums.assign_m)}</strong></td>
+          <td><strong>${avg(sums.see_m)}</strong></td>
+          <td></td>
+        </tr>`;
       populateSubMarksForm();
     }
 
@@ -1490,7 +1524,45 @@
         document.getElementById('smAssign').value = 0;
         document.getElementById('smSee').value = 0;
       }
+      if (row) {
+        document.getElementById('qd_ia1_co1').value = row.ia1_co1 ?? 0;
+        document.getElementById('qd_ia1_co2').value = row.ia1_co2 ?? 0;
+        document.getElementById('qd_ia1_co3').value = row.ia1_co3 ?? 0;
+        document.getElementById('qd_ia2_co3').value = row.ia2_co3 ?? 0;
+        document.getElementById('qd_ia2_co4').value = row.ia2_co4 ?? 0;
+        document.getElementById('qd_ia2_co5').value = row.ia2_co5 ?? 0;
+        document.getElementById('qd_assign').value = row.assign_m ?? 0;
+        document.getElementById('qd_see').value = row.see_m ?? 0;
+      }
       updateLiveSubTotals();
+    }
+
+    async function saveQuickDirectMarks() {
+      const subject_code = document.getElementById('subMarksSubjectSelect').value;
+      const usn = document.getElementById('smStudentSelect').value;
+      if (!subject_code || !usn) return alert('Select both a Subject and a Student.');
+      const payload = {
+        subject_code,
+        usn,
+        sub_json: {},
+        ia1_co1: Number(document.getElementById('qd_ia1_co1').value || 0),
+        ia1_co2: Number(document.getElementById('qd_ia1_co2').value || 0),
+        ia1_co3: Number(document.getElementById('qd_ia1_co3').value || 0),
+        ia2_co3: Number(document.getElementById('qd_ia2_co3').value || 0),
+        ia2_co4: Number(document.getElementById('qd_ia2_co4').value || 0),
+        ia2_co5: Number(document.getElementById('qd_ia2_co5').value || 0),
+        assign_m: Number(document.getElementById('qd_assign').value || 0),
+        see_m: Number(document.getElementById('qd_see').value || 0)
+      };
+      await fetch('/api/submarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      await loadSubMarksTable();
+      if (document.getElementById('obeSubjectSelector').value === subject_code) {
+        await loadRecords();
+      }
     }
 
     async function saveSubQuestionMarks() {
