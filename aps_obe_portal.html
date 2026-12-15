@@ -472,20 +472,41 @@
       <!-- 1. SUBJECTS & HANDLING FACULTY ALLOCATION -->
       <div class="card">
         <h3>
-          <span>1. Subject &amp; Handling Faculty Allocation (Semester &amp; Academic Year-Wise)</span>
-          <span style="font-size:0.78rem; color:var(--muted);">Add all department subjects &amp; assigned faculty</span>
+          <span>1. Subject &amp; Handling Faculty Allocation (VTU ISE Syllabus • Semester-Wise)</span>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="bulkLoadVtuSemSubjects()">⚡ Auto-Populate All VTU Subjects for Selected Sem</button>
+            <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-size:0.78rem; cursor:pointer;">
+              <input type="checkbox" id="filterTableBySelectedSem" checked onchange="renderSubjectsMaster()" style="width:auto;" />
+              Show Selected Sem Only
+            </label>
+          </div>
         </h3>
-        <div style="display:grid; grid-template-columns: 1fr 2fr 0.8fr 1fr 1.8fr auto; gap:10px; align-items:end; margin-bottom:14px;">
-          <div><label>Subject Code *</label><input id="subCode" placeholder="1BCS305" /></div>
-          <div><label>Subject Name *</label><input id="subName" placeholder="Computer Organization & Architecture" /></div>
+
+        <div style="display:grid; grid-template-columns: 0.9fr 2.2fr 0.9fr 1.6fr 0.9fr 1.6fr auto; gap:10px; align-items:end; margin-bottom:14px;">
           <div>
-            <label>Semester</label>
-            <select id="subSem">
-              <option value="I">Sem I</option><option value="II">Sem II</option>
-              <option value="III" selected>Sem III</option><option value="IV">Sem IV</option>
-              <option value="V">Sem V</option><option value="VI">Sem VI</option>
-              <option value="VII">Sem VII</option><option value="VIII">Sem VIII</option>
+            <label>1. Select Semester *</label>
+            <select id="subSem" onchange="onMasterSemesterChange()">
+              <option value="I">Sem I</option>
+              <option value="II">Sem II</option>
+              <option value="III" selected>Sem III</option>
+              <option value="IV">Sem IV</option>
+              <option value="V">Sem V</option>
+              <option value="VI">Sem VI</option>
+              <option value="VII">Sem VII</option>
+              <option value="VIII">Sem VIII</option>
             </select>
+          </div>
+          <div>
+            <label>2. Pick VTU Syllabus Subject *</label>
+            <select id="vtuSubjectPicker" onchange="onVtuSubjectPicked()"></select>
+          </div>
+          <div>
+            <label>Subject Code *</label>
+            <input id="subCode" placeholder="1BCS303" />
+          </div>
+          <div>
+            <label>Subject Name *</label>
+            <input id="subName" placeholder="Digital Design and Computer Organization" />
           </div>
           <div>
             <label>Academic Year</label>
@@ -495,15 +516,20 @@
               <option value="2027-28">2027-28</option>
             </select>
           </div>
-          <div><label>Handling Faculty *</label><input id="subFaculty" placeholder="Prof. Priya K (Dept. of ISE)" /></div>
-          <div><button class="btn btn-primary" onclick="saveSubjectMaster()">+ Save Subject</button></div>
+          <div>
+            <label>Handling Faculty *</label>
+            <input id="subFaculty" placeholder="Prof. Priya K (Dept. of ISE)" />
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="saveSubjectMaster()">+ Save Subject</button>
+          </div>
         </div>
 
         <table class="nba-table">
           <thead>
             <tr>
               <th>Subject Code</th>
-              <th>Subject Name</th>
+              <th>Subject Name (VTU Syllabus)</th>
               <th>Semester</th>
               <th>Academic Year</th>
               <th>Handling Faculty</th>
@@ -1273,7 +1299,140 @@
     // ============================================================
     // TAB 04: STUDENT MASTER, SUBJECT-FACULTY & SUB-QUESTION MARKS
     // ============================================================
+    const vtuIseSyllabus = {
+      "I": [
+        { code: "BMATS101", name: "Mathematics-I for CSE Stream" },
+        { code: "BPHYS102", name: "Applied Physics for CSE Stream" },
+        { code: "BPOPS103", name: "Principles of Programming Using C" },
+        { code: "BESCK104A", name: "Introduction to Civil / Electronics Engineering" },
+        { code: "BPLCK105B", name: "Introduction to Python Programming" },
+        { code: "BCEDK103", name: "Computer-Aided Engineering Drawing" },
+        { code: "BENGK106", name: "Communicative English" },
+        { code: "BSFHK158", name: "Scientific Foundations of Health" }
+      ],
+      "II": [
+        { code: "BMATS201", name: "Mathematics-II for CSE Stream" },
+        { code: "BCHES202", name: "Applied Chemistry for CSE Stream" },
+        { code: "BCEDK203", name: "Computer-Aided Engineering Drawing" },
+        { code: "BESCK204C", name: "Introduction to Electronics & Communication" },
+        { code: "BPLCK205A", name: "Introduction to Web Programming" },
+        { code: "BPLCK205D", name: "Introduction to C++ Programming" },
+        { code: "BPWSK206", name: "Professional Writing Skills in English" },
+        { code: "BIDTK258", name: "Innovation and Design Thinking" }
+      ],
+      "III": [
+        { code: "1BCS301", name: "Mathematics for Computer Science" },
+        { code: "1BCS302", name: "Operating Systems" },
+        { code: "1BCS303", name: "Digital Design and Computer Organization" },
+        { code: "1BCS304", name: "Data Structures and Applications" },
+        { code: "1BCS306A", name: "Object Oriented Programming with Java" },
+        { code: "1BCSL305", name: "Data Structures Laboratory" },
+        { code: "1BSCR307", name: "Social Connect and Responsibility" }
+      ],
+      "IV": [
+        { code: "BCS401", name: "Analysis & Design of Algorithms" },
+        { code: "BCS402", name: "Microcontrollers" },
+        { code: "BCS403", name: "Database Management Systems" },
+        { code: "BCSL404", name: "Analysis & Design of Algorithms Lab" },
+        { code: "BCS405A", name: "Discrete Mathematical Structures" },
+        { code: "BCS456A", name: "Technical Writing using LaTeX" },
+        { code: "BBOC407", name: "Biology For Engineers" },
+        { code: "BUHK408", name: "Universal Human Values Course" }
+      ],
+      "V": [
+        { code: "BCS501", name: "Software Engineering & Project Management" },
+        { code: "BCS502", name: "Computer Networks" },
+        { code: "BCS503", name: "Theory of Computation" },
+        { code: "BCSL504", name: "Web Technology Lab" },
+        { code: "BCS515B", name: "Artificial Intelligence" },
+        { code: "BCS515C", name: "Unix System Programming" },
+        { code: "BRMK557", name: "Research Methodology and IPR" },
+        { code: "BESK508", name: "Environmental Studies" }
+      ],
+      "VI": [
+        { code: "BIS601", name: "Full Stack Development" },
+        { code: "BCS602", name: "Machine Learning" },
+        { code: "BIS613A", name: "Big Data Analytics" },
+        { code: "BIS613D", name: "Cloud Computing" },
+        { code: "BCSL606", name: "Machine Learning Lab" },
+        { code: "BIS654D", name: "Mobile Application Development" },
+        { code: "BIKS609", name: "Indian Knowledge System" }
+      ],
+      "VII": [
+        { code: "BIS701", name: "Internet of Things" },
+        { code: "BCS702", name: "Parallel Computing" },
+        { code: "BCS703", name: "Cryptography & Network Security" },
+        { code: "BIS714A", name: "Deep Learning" },
+        { code: "BIS714B", name: "Software Architecture & Design Patterns" },
+        { code: "BIS786", name: "Major Project Phase-I" }
+      ],
+      "VIII": [
+        { code: "BIS801", name: "Major Project Phase-II" },
+        { code: "BIS802", name: "Technical Seminar" },
+        { code: "BIS803", name: "Research / Industry Internship" }
+      ]
+    };
+
+    function populateVtuSubjectDropdown(sem) {
+      const picker = document.getElementById('vtuSubjectPicker');
+      if (!picker) return;
+      const list = vtuIseSyllabus[sem] || [];
+      picker.innerHTML = '';
+      list.forEach(item => {
+        picker.innerHTML += `<option value="${item.code}">${item.code} — ${item.name}</option>`;
+      });
+      picker.innerHTML += `<option value="__CUSTOM__">+ Custom / Elective Subject (Manual Entry)</option>`;
+      onVtuSubjectPicked();
+    }
+
+    function onVtuSubjectPicked() {
+      const picker = document.getElementById('vtuSubjectPicker');
+      const sem = document.getElementById('subSem').value;
+      const val = picker.value;
+      if (val === '__CUSTOM__') {
+        document.getElementById('subCode').value = '';
+        document.getElementById('subName').value = '';
+        document.getElementById('subCode').focus();
+        return;
+      }
+      const match = (vtuIseSyllabus[sem] || []).find(x => x.code === val);
+      if (match) {
+        document.getElementById('subCode').value = match.code;
+        document.getElementById('subName').value = match.name;
+      }
+    }
+
+    function onMasterSemesterChange() {
+      const sem = document.getElementById('subSem').value;
+      populateVtuSubjectDropdown(sem);
+      renderSubjectsMaster();
+    }
+
+    async function bulkLoadVtuSemSubjects() {
+      const sem = document.getElementById('subSem').value;
+      const year = document.getElementById('subYear').value;
+      const list = vtuIseSyllabus[sem] || [];
+      if (list.length === 0) return;
+      for (const item of list) {
+        const existing = allSubjects.find(s => s.subject_code === item.code);
+        await fetch('/api/subjects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subject_code: item.code,
+            subject_name: item.name,
+            semester: sem,
+            academic_year: year,
+            faculty_name: existing ? existing.faculty_name : 'Faculty Assigned (Dept. of ISE)'
+          })
+        });
+      }
+      await loadSubjectsAndSyncSelectors();
+      renderSubjectsMaster();
+    }
+
     async function initMasterTab() {
+      populateVtuSubjectDropdown(document.getElementById('subSem').value);
       await loadSubjectsAndSyncSelectors();
       renderSubjectsMaster();
       await loadStudentsMaster();
@@ -1282,8 +1441,20 @@
 
     function renderSubjectsMaster() {
       const tbody = document.getElementById('subjectsMasterBody');
+      const selectedSem = document.getElementById('subSem').value;
+      const onlySelected = document.getElementById('filterTableBySelectedSem')?.checked;
       tbody.innerHTML = '';
-      allSubjects.forEach(s => {
+
+      const filtered = onlySelected
+        ? allSubjects.filter(s => s.semester === selectedSem)
+        : allSubjects;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted); padding:14px;">No subjects saved yet for <strong>Sem ${selectedSem}</strong>. Pick a VTU subject above and click <strong>+ Save Subject</strong> (or click <strong>⚡ Auto-Populate All VTU Subjects</strong>).</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(s => {
         tbody.innerHTML += `
           <tr>
             <td><strong>${s.subject_code}</strong></td>
@@ -1300,11 +1471,19 @@
     }
 
     function editSubjectItem(s) {
+      document.getElementById('subSem').value = s.semester;
+      populateVtuSubjectDropdown(s.semester);
+      const picker = document.getElementById('vtuSubjectPicker');
+      if ([...picker.options].some(o => o.value === s.subject_code)) {
+        picker.value = s.subject_code;
+      } else {
+        picker.value = '__CUSTOM__';
+      }
       document.getElementById('subCode').value = s.subject_code;
       document.getElementById('subName').value = s.subject_name;
-      document.getElementById('subSem').value = s.semester;
       document.getElementById('subYear').value = s.academic_year;
       document.getElementById('subFaculty').value = s.faculty_name;
+      document.getElementById('subFaculty').focus();
     }
 
     async function saveSubjectMaster() {
