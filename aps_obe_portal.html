@@ -615,17 +615,55 @@
         </table>
       </div>
 
-      <!-- 3. SUB-QUESTION WISE MARKS ENTRY (a, b, c) FOR ALL SUBJECTS -->
+      <!-- 3. SUB-QUESTION WISE MARKS ENTRY & BATCH MARKS GRID FOR ALL SUBJECTS -->
       <div class="card">
         <h3>
-          <span>3. Subject-Wise Sub-Question Marks Entry (Q1a, Q1b, Q1c ... for CO1–CO5)</span>
+          <span>3. Subject-Wise Assessment Marks Entry (Batch Multi-Student &amp; Sub-Question a, b, c)</span>
           <div style="display:flex; gap:10px; align-items:center;">
             <label style="margin:0;">Select Subject:</label>
             <select id="subMarksSubjectSelect" style="min-width:290px; font-weight:600;" onchange="loadSubMarksTable()"></select>
           </div>
         </h3>
 
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; margin-bottom:16px;">
+        <!-- MODE SWITCHER: BATCH MULTI-STUDENT VS SINGLE-STUDENT SUB-QUESTIONS -->
+        <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnModeBatch" style="background:#4f46e5;" onclick="switchMarksEntryMode('batch')">⚡ Batch Multi-Student Entry (Save All in 1 Click)</button>
+          <button class="btn btn-outline" id="btnModeSub" onclick="switchMarksEntryMode('sub')">🧩 Single-Student Sub-Question Entry (Q1.2(a), Q1.2(b), Q1.2(c))</button>
+        </div>
+
+        <!-- PANEL A: MULTI-STUDENT SINGLE-CLICK BATCH ENTRY -->
+        <div id="batchMarksPanel" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:10px; padding:16px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <div style="font-size:0.86rem; font-weight:700; color:#1e1b4b;">Batch Assessment Entry — Enter Marks for All Students at Once</div>
+              <div style="font-size:0.76rem; color:#475569;">Edit marks across all students in the table below and click <strong>Save All Students' Marks</strong> once.</div>
+            </div>
+            <button class="btn btn-primary" style="background:#4f46e5;" onclick="saveAllBatchMarks()">💾 Save All Students' Marks in One Click</button>
+          </div>
+          <div id="batchSaveStatus" style="display:none; background:#e0e7ff; color:#1e1b4b; border:1px solid #a5b4fc; padding:7px 12px; border-radius:6px; font-size:0.8rem; font-weight:600; margin-bottom:10px;"></div>
+          <div style="overflow-x:auto; background:#fff; border-radius:8px; border:1px solid #cbd5e1;">
+            <table class="nba-table">
+              <thead>
+                <tr style="background:#eef2ff;">
+                  <th>USN</th>
+                  <th>Student Name</th>
+                  <th>IA1 Q1.2<br/>(CO1 /20)</th>
+                  <th>IA1 Q3.4<br/>(CO2 /20)</th>
+                  <th>IA1 Q5.6<br/>(CO3 /10)</th>
+                  <th>IA2 Q5.6<br/>(CO3 /10)</th>
+                  <th>IA2 Q1.2<br/>(CO4 /20)</th>
+                  <th>IA2 Q3.4<br/>(CO5 /20)</th>
+                  <th>Assign<br/>(/25)</th>
+                  <th>SEE<br/>(/50)</th>
+                </tr>
+              </thead>
+              <tbody id="batchEntryBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PANEL B: SINGLE-STUDENT SUB-QUESTION (a, b, c) ENTRY -->
+        <div id="subQuestionPanel" style="display:none; background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:16px; margin-bottom:16px;">
           <div style="display:grid; grid-template-columns: 1.6fr 1fr 1fr; gap:12px; margin-bottom:12px; align-items:end;">
             <div>
               <label>Select Student *</label>
@@ -633,81 +671,64 @@
             </div>
             <div>
               <label>Assignment Marks (CO1–CO5 / Max 25)</label>
-              <input id="smAssign" type="number" step="0.5" min="0" max="25" value="20" />
+              <input id="smAssign" type="number" step="0.5" min="0" max="25" value="20" style="background:#fff;" />
             </div>
             <div>
               <label>University SEE Marks (CO1–CO5 / Max 50)</label>
-              <input id="smSee" type="number" step="0.5" min="0" max="50" value="38" />
+              <input id="smSee" type="number" step="0.5" min="0" max="50" value="38" style="background:#fff;" />
             </div>
           </div>
 
           <!-- IA-1 Sub-questions (a, b, c) -->
-          <div style="font-size:0.8rem; font-weight:700; color:#0f766e; margin-bottom:6px;">
-            IA Test-1 Sub-Question Marks (CO1: Q1/2 [a+b+c = 20M], CO2: Q3/4 [a+b+c = 20M], CO3: Q5/6 [a+b = 10M])
+          <div style="font-size:0.8rem; font-weight:700; color:#312e81; margin-bottom:6px;">
+            IA Test-1 Sub-Question Marks (CO1: Q1.2 [a+b+c = 20M], CO2: Q3.4 [a+b+c = 20M], CO3: Q5.6 [a+b = 10M])
           </div>
           <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
-            <div><label>IA1 Q1/2 (a)</label><input id="sm_ia1_1a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q1/2 (b)</label><input id="sm_ia1_1b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q1/2 (c)</label><input id="sm_ia1_1c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3/4 (a)</label><input id="sm_ia1_3a" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3/4 (b)</label><input id="sm_ia1_3b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3/4 (c)</label><input id="sm_ia1_3c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q5/6 (a)</label><input id="sm_ia1_5a" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q5/6 (b)</label><input id="sm_ia1_5b" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1.2(a)</label><input id="sm_ia1_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1.2(b)</label><input id="sm_ia1_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1.2(c)</label><input id="sm_ia1_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3.4(a)</label><input id="sm_ia1_3a" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3.4(b)</label><input id="sm_ia1_3b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3.4(c)</label><input id="sm_ia1_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5.6(a)</label><input id="sm_ia1_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5.6(b)</label><input id="sm_ia1_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
           </div>
 
           <!-- IA-2 Sub-questions (a, b, c) -->
-          <div style="font-size:0.8rem; font-weight:700; color:#0f766e; margin-bottom:6px;">
-            IA Test-2 Sub-Question Marks (CO3: Q5/6 [a+b = 10M], CO4: Q1/2 [a+b+c = 20M], CO5: Q3/4 [a+b+c = 20M])
+          <div style="font-size:0.8rem; font-weight:700; color:#312e81; margin-bottom:6px;">
+            IA Test-2 Sub-Question Marks (CO3: Q5.6 [a+b = 10M], CO4: Q1.2 [a+b+c = 20M], CO5: Q3.4 [a+b+c = 20M])
           </div>
           <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
-            <div><label>IA2 Q5/6 (a)</label><input id="sm_ia2_5a" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q5/6 (b)</label><input id="sm_ia2_5b" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1/2 (a)</label><input id="sm_ia2_1a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1/2 (b)</label><input id="sm_ia2_1b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1/2 (c)</label><input id="sm_ia2_1c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3/4 (a)</label><input id="sm_ia2_3a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3/4 (b)</label><input id="sm_ia2_3b" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3/4 (c)</label><input id="sm_ia2_3c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q5.6(a)</label><input id="sm_ia2_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q5.6(b)</label><input id="sm_ia2_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1.2(a)</label><input id="sm_ia2_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1.2(b)</label><input id="sm_ia2_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1.2(c)</label><input id="sm_ia2_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3.4(a)</label><input id="sm_ia2_3a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3.4(b)</label><input id="sm_ia2_3b" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3.4(c)</label><input id="sm_ia2_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #cbd5e1; padding-top:10px;">
-            <div id="liveCoTotalsBadge" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#1e293b; font-weight:600;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #a5b4fc; padding-top:10px;">
+            <div id="liveCoTotalsBadge" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#1e1b4b; font-weight:600;">
               Auto-Computed CO Totals → CO1: 16/20 | CO2: 15/20 | CO3(IA1): 8/10 | CO3(IA2): 8/10 | CO4: 16/20 | CO5: 17/20
             </div>
-            <button class="btn btn-primary" onclick="saveSubQuestionMarks()">💾 Save Sub-Question Marks &amp; Sync to CO–PO</button>
-          </div>
-        </div>
-
-        <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 14px; margin-bottom:16px;">
-          <div style="font-size:0.8rem; font-weight:700; color:#92400e; margin-bottom:8px;">
-            ⚡ Quick Direct CO Marks Entry (Optional — if entering CO totals directly without a/b/c split for selected student &amp; subject)
-          </div>
-          <div style="display:grid; grid-template-columns: repeat(8, 1fr) auto; gap:8px; align-items:end;">
-            <div><label>IA1 CO1 (/20)</label><input id="qd_ia1_co1" type="number" step="0.5" min="0" max="20" value="16" /></div>
-            <div><label>IA1 CO2 (/20)</label><input id="qd_ia1_co2" type="number" step="0.5" min="0" max="20" value="15" /></div>
-            <div><label>IA1 CO3 (/10)</label><input id="qd_ia1_co3" type="number" step="0.5" min="0" max="10" value="8" /></div>
-            <div><label>IA2 CO3 (/10)</label><input id="qd_ia2_co3" type="number" step="0.5" min="0" max="10" value="8" /></div>
-            <div><label>IA2 CO4 (/20)</label><input id="qd_ia2_co4" type="number" step="0.5" min="0" max="20" value="16" /></div>
-            <div><label>IA2 CO5 (/20)</label><input id="qd_ia2_co5" type="number" step="0.5" min="0" max="20" value="17" /></div>
-            <div><label>Assign (/25)</label><input id="qd_assign" type="number" step="0.5" min="0" max="25" value="22" /></div>
-            <div><label>SEE (/50)</label><input id="qd_see" type="number" step="0.5" min="0" max="50" value="38" /></div>
-            <div><button class="btn btn-dark" onclick="saveQuickDirectMarks()">Save Direct Totals</button></div>
+            <button class="btn btn-primary" style="background:#4f46e5;" onclick="saveSubQuestionMarks()">💾 Save Sub-Question Marks &amp; Sync to CO–PO</button>
           </div>
         </div>
 
         <table class="nba-table">
           <thead>
-            <tr>
+            <tr style="background:#eef2ff;">
               <th>USN</th>
               <th>Student Name</th>
               <th>Sem / Year</th>
-              <th>IA1 CO1<br/>(a+b+c)</th>
-              <th>IA1 CO2<br/>(a+b+c)</th>
-              <th>IA1 CO3<br/>(a+b)</th>
-              <th>IA2 CO3<br/>(a+b)</th>
-              <th>IA2 CO4<br/>(a+b+c)</th>
-              <th>IA2 CO5<br/>(a+b+c)</th>
+              <th>IA1 Q1.2<br/>CO1 (a+b+c)</th>
+              <th>IA1 Q3.4<br/>CO2 (a+b+c)</th>
+              <th>IA1 Q5.6<br/>CO3 (a+b)</th>
+              <th>IA2 Q5.6<br/>CO3 (a+b)</th>
+              <th>IA2 Q1.2<br/>CO4 (a+b+c)</th>
+              <th>IA2 Q3.4<br/>CO5 (a+b+c)</th>
               <th>Assign<br/>(/25)</th>
               <th>SEE<br/>(/50)</th>
               <th>Action</th>
@@ -1740,12 +1761,56 @@
         `Auto-Computed CO Totals → CO1: ${totals.ia1_co1}/20 | CO2: ${totals.ia1_co2}/20 | CO3(IA1): ${totals.ia1_co3}/10 | CO3(IA2): ${totals.ia2_co3}/10 | CO4: ${totals.ia2_co4}/20 | CO5: ${totals.ia2_co5}/20`;
     }
 
+    function switchMarksEntryMode(mode) {
+      const batchPanel = document.getElementById('batchMarksPanel');
+      const subPanel = document.getElementById('subQuestionPanel');
+      const btnBatch = document.getElementById('btnModeBatch');
+      const btnSub = document.getElementById('btnModeSub');
+      if (mode === 'batch') {
+        batchPanel.style.display = 'block';
+        subPanel.style.display = 'none';
+        btnBatch.className = 'btn btn-primary';
+        btnBatch.style.background = '#4f46e5';
+        btnSub.className = 'btn btn-outline';
+        btnSub.style.background = '#fff';
+      } else {
+        batchPanel.style.display = 'none';
+        subPanel.style.display = 'block';
+        btnSub.className = 'btn btn-primary';
+        btnSub.style.background = '#4f46e5';
+        btnBatch.className = 'btn btn-outline';
+        btnBatch.style.background = '#fff';
+      }
+    }
+
     async function loadSubMarksTable() {
       const code = document.getElementById('subMarksSubjectSelect').value || '1BCS303';
       const res = await fetch(`/api/submarks/${encodeURIComponent(code)}`);
       const data = await res.json();
       currentSubMarksRows = data.rows;
 
+      // 1. Populate Batch Multi-Student Input Grid
+      const batchBody = document.getElementById('batchEntryBody');
+      if (batchBody) {
+        batchBody.innerHTML = '';
+        currentSubMarksRows.forEach(r => {
+          batchBody.innerHTML += `
+            <tr data-batch-usn="${r.usn}">
+              <td><strong>${r.usn}</strong></td>
+              <td class="left">${r.name}</td>
+              <td><input class="b-ia1-co1" type="number" step="0.5" min="0" max="20" value="${r.ia1_co1 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-ia1-co2" type="number" step="0.5" min="0" max="20" value="${r.ia1_co2 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-ia1-co3" type="number" step="0.5" min="0" max="10" value="${r.ia1_co3 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-ia2-co3" type="number" step="0.5" min="0" max="10" value="${r.ia2_co3 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-ia2-co4" type="number" step="0.5" min="0" max="20" value="${r.ia2_co4 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-ia2-co5" type="number" step="0.5" min="0" max="20" value="${r.ia2_co5 ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-assign" type="number" step="0.5" min="0" max="25" value="${r.assign_m ?? 0}" style="width:62px; text-align:center;" /></td>
+              <td><input class="b-see" type="number" step="0.5" min="0" max="50" value="${r.see_m ?? 0}" style="width:62px; text-align:center;" /></td>
+            </tr>`;
+        });
+      }
+
+      // 2. Populate Read-Only Summary Ledger + Class Average Row
       const tbody = document.getElementById('subMarksLedgerBody');
       tbody.innerHTML = '';
       let sums = { ia1_co1:0, ia1_co2:0, ia1_co3:0, ia2_co3:0, ia2_co4:0, ia2_co5:0, assign_m:0, see_m:0 };
@@ -1767,10 +1832,10 @@
         }
 
         const fmt3 = (a, b, c, tot) => tot !== null && tot !== undefined
-          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#57534e;">(${a ?? 0}+${b ?? 0}+${c ?? 0})</span>`
+          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#475569;">(${a ?? 0}+${b ?? 0}+${c ?? 0})</span>`
           : '<span style="color:#9ca3af;">—</span>';
         const fmt2 = (a, b, tot) => tot !== null && tot !== undefined
-          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#57534e;">(${a ?? 0}+${b ?? 0})</span>`
+          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#475569;">(${a ?? 0}+${b ?? 0})</span>`
           : '<span style="color:#9ca3af;">—</span>';
 
         tbody.innerHTML += `
@@ -1786,7 +1851,7 @@
             <td>${fmt3(s.ia2_3a, s.ia2_3b, s.ia2_3c, r.ia2_co5)}</td>
             <td>${r.assign_m ?? '—'}</td>
             <td>${r.see_m ?? '—'}</td>
-            <td><button class="btn btn-outline btn-sm" onclick="selectStudentForSubMarks('${r.usn}')">Enter / Edit</button></td>
+            <td><button class="btn btn-outline btn-sm" onclick="selectStudentForSubMarks('${r.usn}')">Sub-Q (a,b,c)</button></td>
           </tr>`;
       });
 
@@ -1795,7 +1860,7 @@
       const avgIA2Total = cnt > 0 ? ((sums.ia2_co3 + sums.ia2_co4 + sums.ia2_co5) / cnt).toFixed(2) : '0.00';
 
       tbody.innerHTML += `
-        <tr class="summary-row" style="background:#f0fdfa;">
+        <tr class="summary-row" style="background:#eef2ff; color:#1e1b4b;">
           <td colspan="3"><strong>Class Average (${cnt} Students) • IA-1 Avg: ${avgIA1Total}/50 | IA-2 Avg: ${avgIA2Total}/50</strong></td>
           <td><strong>${avg(sums.ia1_co1)}</strong></td>
           <td><strong>${avg(sums.ia1_co2)}</strong></td>
@@ -1810,7 +1875,48 @@
       populateSubMarksForm();
     }
 
+    async function saveAllBatchMarks() {
+      const subject_code = document.getElementById('subMarksSubjectSelect').value;
+      if (!subject_code) return alert('Select a Subject first.');
+      const rows = document.querySelectorAll('#batchEntryBody tr[data-batch-usn]');
+      if (rows.length === 0) return alert('No students available to save.');
+
+      const statusEl = document.getElementById('batchSaveStatus');
+      statusEl.style.display = 'block';
+      statusEl.textContent = `⏳ Saving marks for ${rows.length} students in one click...`;
+
+      for (const tr of rows) {
+        const usn = tr.getAttribute('data-batch-usn');
+        const existing = currentSubMarksRows.find(r => r.usn === usn);
+        const payload = {
+          subject_code,
+          usn,
+          sub_json: (existing && existing.sub_json) ? existing.sub_json : {},
+          ia1_co1: Number(tr.querySelector('.b-ia1-co1').value || 0),
+          ia1_co2: Number(tr.querySelector('.b-ia1-co2').value || 0),
+          ia1_co3: Number(tr.querySelector('.b-ia1-co3').value || 0),
+          ia2_co3: Number(tr.querySelector('.b-ia2-co3').value || 0),
+          ia2_co4: Number(tr.querySelector('.b-ia2-co4').value || 0),
+          ia2_co5: Number(tr.querySelector('.b-ia2-co5').value || 0),
+          assign_m: Number(tr.querySelector('.b-assign').value || 0),
+          see_m: Number(tr.querySelector('.b-see').value || 0)
+        };
+        await fetch('/api/submarks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      await loadSubMarksTable();
+      if (document.getElementById('obeSubjectSelector').value === subject_code) {
+        await loadRecords();
+      }
+      statusEl.textContent = `✅ Saved all ${rows.length} students' marks for ${subject_code} and synced to Tab 01 CO–PO Attainment!`;
+    }
+
     function selectStudentForSubMarks(usn) {
+      switchMarksEntryMode('sub');
       document.getElementById('smStudentSelect').value = usn;
       populateSubMarksForm();
       document.getElementById('sm_ia1_1a').focus();
@@ -1829,48 +1935,10 @@
         document.getElementById('smSee').value = row.see_m ?? 0;
       } else {
         keys.forEach(k => { document.getElementById('sm_' + k).value = 0; });
-        document.getElementById('smAssign').value = 0;
-        document.getElementById('smSee').value = 0;
-      }
-      if (row) {
-        document.getElementById('qd_ia1_co1').value = row.ia1_co1 ?? 0;
-        document.getElementById('qd_ia1_co2').value = row.ia1_co2 ?? 0;
-        document.getElementById('qd_ia1_co3').value = row.ia1_co3 ?? 0;
-        document.getElementById('qd_ia2_co3').value = row.ia2_co3 ?? 0;
-        document.getElementById('qd_ia2_co4').value = row.ia2_co4 ?? 0;
-        document.getElementById('qd_ia2_co5').value = row.ia2_co5 ?? 0;
-        document.getElementById('qd_assign').value = row.assign_m ?? 0;
-        document.getElementById('qd_see').value = row.see_m ?? 0;
+        document.getElementById('smAssign').value = row ? (row.assign_m ?? 0) : 0;
+        document.getElementById('smSee').value = row ? (row.see_m ?? 0) : 0;
       }
       updateLiveSubTotals();
-    }
-
-    async function saveQuickDirectMarks() {
-      const subject_code = document.getElementById('subMarksSubjectSelect').value;
-      const usn = document.getElementById('smStudentSelect').value;
-      if (!subject_code || !usn) return alert('Select both a Subject and a Student.');
-      const payload = {
-        subject_code,
-        usn,
-        sub_json: {},
-        ia1_co1: Number(document.getElementById('qd_ia1_co1').value || 0),
-        ia1_co2: Number(document.getElementById('qd_ia1_co2').value || 0),
-        ia1_co3: Number(document.getElementById('qd_ia1_co3').value || 0),
-        ia2_co3: Number(document.getElementById('qd_ia2_co3').value || 0),
-        ia2_co4: Number(document.getElementById('qd_ia2_co4').value || 0),
-        ia2_co5: Number(document.getElementById('qd_ia2_co5').value || 0),
-        assign_m: Number(document.getElementById('qd_assign').value || 0),
-        see_m: Number(document.getElementById('qd_see').value || 0)
-      };
-      await fetch('/api/submarks', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      await loadSubMarksTable();
-      if (document.getElementById('obeSubjectSelector').value === subject_code) {
-        await loadRecords();
-      }
     }
 
     async function saveSubQuestionMarks() {
