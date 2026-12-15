@@ -628,7 +628,7 @@
         <!-- MODE SWITCHER: BATCH MULTI-STUDENT VS SINGLE-STUDENT SUB-QUESTIONS -->
         <div style="display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
           <button class="btn btn-primary" id="btnModeBatch" style="background:#4f46e5;" onclick="switchMarksEntryMode('batch')">⚡ Batch Multi-Student Entry (Save All in 1 Click)</button>
-          <button class="btn btn-outline" id="btnModeSub" onclick="switchMarksEntryMode('sub')">🧩 Single-Student Sub-Question Entry (Q1.2(a), Q1.2(b), Q1.2(c))</button>
+          <button class="btn btn-outline" id="btnModeSub" onclick="switchMarksEntryMode('sub')">🧩 Single-Student Sub-Question Entry (Q1 1.(a), 1.(b), 1.(c))</button>
         </div>
 
         <!-- PANEL A: MULTI-STUDENT SINGLE-CLICK BATCH ENTRY -->
@@ -647,12 +647,12 @@
                 <tr style="background:#eef2ff;">
                   <th>USN</th>
                   <th>Student Name</th>
-                  <th>IA1 Q1.2<br/>(CO1 /20)</th>
-                  <th>IA1 Q3.4<br/>(CO2 /20)</th>
-                  <th>IA1 Q5.6<br/>(CO3 /10)</th>
-                  <th>IA2 Q5.6<br/>(CO3 /10)</th>
-                  <th>IA2 Q1.2<br/>(CO4 /20)</th>
-                  <th>IA2 Q3.4<br/>(CO5 /20)</th>
+                  <th>IA1 Q1/2<br/>1.(a,b,c) /20</th>
+                  <th>IA1 Q3/4<br/>3.(a,b,c) /20</th>
+                  <th>IA1 Q5/6<br/>5.(a,b) /10</th>
+                  <th>IA2 Q5/6<br/>5.(a,b) /10</th>
+                  <th>IA2 Q1/2<br/>1.(a,b,c) /20</th>
+                  <th>IA2 Q3/4<br/>3.(a,b,c) /20</th>
                   <th>Assign<br/>(/25)</th>
                   <th>SEE<br/>(/50)</th>
                 </tr>
@@ -681,32 +681,32 @@
 
           <!-- IA-1 Sub-questions (a, b, c) -->
           <div style="font-size:0.8rem; font-weight:700; color:#312e81; margin-bottom:6px;">
-            IA Test-1 Sub-Question Marks (CO1: Q1.2 [a+b+c = 20M], CO2: Q3.4 [a+b+c = 20M], CO3: Q5.6 [a+b = 10M])
+            IA Test-1 Sub-Question Marks (CO1: Q1/2 [1.(a)+1.(b)+1.(c) = 20M], CO2: Q3/4 [3.(a)+3.(b)+3.(c) = 20M], CO3: Q5/6 [5.(a)+5.(b) = 10M])
           </div>
           <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
-            <div><label>IA1 Q1.2(a)</label><input id="sm_ia1_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q1.2(b)</label><input id="sm_ia1_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q1.2(c)</label><input id="sm_ia1_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3.4(a)</label><input id="sm_ia1_3a" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3.4(b)</label><input id="sm_ia1_3b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q3.4(c)</label><input id="sm_ia1_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q5.6(a)</label><input id="sm_ia1_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA1 Q5.6(b)</label><input id="sm_ia1_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1 1.(a)</label><input id="sm_ia1_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1 1.(b)</label><input id="sm_ia1_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1 1.(c)</label><input id="sm_ia1_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3 3.(a)</label><input id="sm_ia1_3a" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3 3.(b)</label><input id="sm_ia1_3b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3 3.(c)</label><input id="sm_ia1_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5 5.(a)</label><input id="sm_ia1_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5 5.(b)</label><input id="sm_ia1_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
           </div>
 
           <!-- IA-2 Sub-questions (a, b, c) -->
           <div style="font-size:0.8rem; font-weight:700; color:#312e81; margin-bottom:6px;">
-            IA Test-2 Sub-Question Marks (CO3: Q5.6 [a+b = 10M], CO4: Q1.2 [a+b+c = 20M], CO5: Q3.4 [a+b+c = 20M])
+            IA Test-2 Sub-Question Marks (CO3: Q5/6 [5.(a)+5.(b) = 10M], CO4: Q1/2 [1.(a)+1.(b)+1.(c) = 20M], CO5: Q3/4 [3.(a)+3.(b)+3.(c) = 20M])
           </div>
           <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
-            <div><label>IA2 Q5.6(a)</label><input id="sm_ia2_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q5.6(b)</label><input id="sm_ia2_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1.2(a)</label><input id="sm_ia2_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1.2(b)</label><input id="sm_ia2_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q1.2(c)</label><input id="sm_ia2_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3.4(a)</label><input id="sm_ia2_3a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3.4(b)</label><input id="sm_ia2_3b" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
-            <div><label>IA2 Q3.4(c)</label><input id="sm_ia2_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q5 5.(a)</label><input id="sm_ia2_5a" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q5 5.(b)</label><input id="sm_ia2_5b" type="number" step="0.5" min="0" max="10" value="4" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1 1.(a)</label><input id="sm_ia2_1a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1 1.(b)</label><input id="sm_ia2_1b" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1 1.(c)</label><input id="sm_ia2_1c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3 3.(a)</label><input id="sm_ia2_3a" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3 3.(b)</label><input id="sm_ia2_3b" type="number" step="0.5" min="0" max="10" value="6" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3 3.(c)</label><input id="sm_ia2_3c" type="number" step="0.5" min="0" max="10" value="5" style="background:#fff;" oninput="updateLiveSubTotals()" /></div>
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #a5b4fc; padding-top:10px;">
@@ -723,12 +723,12 @@
               <th>USN</th>
               <th>Student Name</th>
               <th>Sem / Year</th>
-              <th>IA1 Q1.2<br/>CO1 (a+b+c)</th>
-              <th>IA1 Q3.4<br/>CO2 (a+b+c)</th>
-              <th>IA1 Q5.6<br/>CO3 (a+b)</th>
-              <th>IA2 Q5.6<br/>CO3 (a+b)</th>
-              <th>IA2 Q1.2<br/>CO4 (a+b+c)</th>
-              <th>IA2 Q3.4<br/>CO5 (a+b+c)</th>
+              <th>IA1 Q1/2<br/>CO1 1.(a+b+c)</th>
+              <th>IA1 Q3/4<br/>CO2 3.(a+b+c)</th>
+              <th>IA1 Q5/6<br/>CO3 5.(a+b)</th>
+              <th>IA2 Q5/6<br/>CO3 5.(a+b)</th>
+              <th>IA2 Q1/2<br/>CO4 1.(a+b+c)</th>
+              <th>IA2 Q3/4<br/>CO5 3.(a+b+c)</th>
               <th>Assign<br/>(/25)</th>
               <th>SEE<br/>(/50)</th>
               <th>Action</th>
