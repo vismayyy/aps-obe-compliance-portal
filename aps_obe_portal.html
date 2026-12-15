@@ -145,6 +145,9 @@
         <button class="nav-btn" onclick="switchTab('scheme', this)">
           <span class="nav-num">03</span> Scheme of Evaluation
         </button>
+        <button class="nav-btn" onclick="switchTab('master', this)">
+          <span class="nav-num">04</span> Student &amp; Subject Master
+        </button>
       </div>
     </div>
     <div class="sidebar-footer">
@@ -181,6 +184,18 @@
          TAB 01: OFFICIAL APSCE NBA CO-PO ATTAINMENT TEMPLATE ENGINE
          ============================================================ -->
     <section id="tab-obe" class="panel active">
+      <div class="card" style="background:#f0fdfa; border-color:#99f6e4; padding:14px 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:0.75rem; font-weight:700; color:#0f766e; text-transform:uppercase; letter-spacing:0.5px;">Active Subject &amp; Handling Faculty (Synced with Tab 04)</div>
+            <div id="activeSubjectBanner" style="font-size:0.95rem; font-weight:700; color:#111827; margin-top:2px;">1BCS303 — Digital Design and Computer Organization • Handled by: Prof. Faculty Mentor</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label style="margin:0; white-space:nowrap;">Switch Subject:</label>
+            <select id="obeSubjectSelector" style="min-width:290px; background:#fff; font-weight:600;" onchange="onObeSubjectChange()"></select>
+          </div>
+        </div>
+      </div>
       <div class="card">
         <h3>
           <span>Table 2: CO–PO &amp; PSO Articulation Matrix (1 = Low, 2 = Medium, 3 = High, 0 = None)</span>
@@ -465,6 +480,202 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================
+         TAB 04: STUDENT MASTER (YEAR/SEM), SUBJECTS & FACULTY,
+                 AND SUB-QUESTION (a, b, c) MARKS ENTRY
+         ============================================================ -->
+    <section id="tab-master" class="panel">
+      <!-- 1. SUBJECTS & HANDLING FACULTY ALLOCATION -->
+      <div class="card">
+        <h3>
+          <span>1. Subject &amp; Handling Faculty Allocation (Semester &amp; Academic Year-Wise)</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Add all department subjects &amp; assigned faculty</span>
+        </h3>
+        <div style="display:grid; grid-template-columns: 1fr 2fr 0.8fr 1fr 1.8fr auto; gap:10px; align-items:end; margin-bottom:14px;">
+          <div><label>Subject Code *</label><input id="subCode" placeholder="1BCS305" /></div>
+          <div><label>Subject Name *</label><input id="subName" placeholder="Computer Organization & Architecture" /></div>
+          <div>
+            <label>Semester</label>
+            <select id="subSem">
+              <option value="I">Sem I</option><option value="II">Sem II</option>
+              <option value="III" selected>Sem III</option><option value="IV">Sem IV</option>
+              <option value="V">Sem V</option><option value="VI">Sem VI</option>
+              <option value="VII">Sem VII</option><option value="VIII">Sem VIII</option>
+            </select>
+          </div>
+          <div>
+            <label>Academic Year</label>
+            <select id="subYear">
+              <option value="2025-26">2025-26</option>
+              <option value="2026-27" selected>2026-27</option>
+              <option value="2027-28">2027-28</option>
+            </select>
+          </div>
+          <div><label>Handling Faculty *</label><input id="subFaculty" placeholder="Prof. Priya K (Dept. of ISE)" /></div>
+          <div><button class="btn btn-primary" onclick="saveSubjectMaster()">+ Save Subject</button></div>
+        </div>
+
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th>Subject Code</th>
+              <th>Subject Name</th>
+              <th>Semester</th>
+              <th>Academic Year</th>
+              <th>Handling Faculty</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subjectsMasterBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 2. STUDENT DETAILS MASTER (SEMESTER & YEAR-WISE) -->
+      <div class="card">
+        <h3>
+          <span>2. Student Master Directory (Semester &amp; Academic Year-Wise)</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="filterStuYear" style="width:120px;" onchange="renderStudentsMaster()">
+              <option value="ALL">All Years</option>
+              <option value="2025-26">2025-26</option>
+              <option value="2026-27">2026-27</option>
+            </select>
+            <select id="filterStuSem" style="width:120px;" onchange="renderStudentsMaster()">
+              <option value="ALL">All Sems</option>
+              <option value="I">Sem I</option><option value="II">Sem II</option>
+              <option value="III">Sem III</option><option value="IV">Sem IV</option>
+              <option value="V">Sem V</option><option value="VI">Sem VI</option>
+              <option value="VII">Sem VII</option><option value="VIII">Sem VIII</option>
+            </select>
+          </div>
+        </h3>
+
+        <div style="display:grid; grid-template-columns: 1.2fr 1.8fr 0.9fr 1fr 0.7fr auto; gap:10px; align-items:end; margin-bottom:14px;">
+          <div><label>Student USN *</label><input id="stuUsn" placeholder="1AP25IS030" /></div>
+          <div><label>Student Full Name *</label><input id="stuName" placeholder="Rahul Sharma" /></div>
+          <div>
+            <label>Semester</label>
+            <select id="stuSem">
+              <option value="I">Sem I</option><option value="II">Sem II</option>
+              <option value="III" selected>Sem III</option><option value="IV">Sem IV</option>
+              <option value="V">Sem V</option><option value="VI">Sem VI</option>
+              <option value="VII">Sem VII</option><option value="VIII">Sem VIII</option>
+            </select>
+          </div>
+          <div>
+            <label>Academic Year</label>
+            <select id="stuYear">
+              <option value="2025-26">2025-26</option>
+              <option value="2026-27" selected>2026-27</option>
+              <option value="2027-28">2027-28</option>
+            </select>
+          </div>
+          <div><label>Section</label><input id="stuSec" value="A" /></div>
+          <div><button class="btn btn-primary" onclick="saveStudentMaster()">+ Add Student</button></div>
+        </div>
+
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th>USN</th>
+              <th>Student Name</th>
+              <th>Semester</th>
+              <th>Academic Year</th>
+              <th>Section</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentsMasterBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 3. SUB-QUESTION WISE MARKS ENTRY (a, b, c) FOR ALL SUBJECTS -->
+      <div class="card">
+        <h3>
+          <span>3. Subject-Wise Sub-Question Marks Entry (Q1a, Q1b, Q1c ... for CO1–CO5)</span>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <label style="margin:0;">Select Subject:</label>
+            <select id="subMarksSubjectSelect" style="min-width:290px; font-weight:600;" onchange="loadSubMarksTable()"></select>
+          </div>
+        </h3>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; margin-bottom:16px;">
+          <div style="display:grid; grid-template-columns: 1.6fr 1fr 1fr; gap:12px; margin-bottom:12px; align-items:end;">
+            <div>
+              <label>Select Student *</label>
+              <select id="smStudentSelect" onchange="populateSubMarksForm()"></select>
+            </div>
+            <div>
+              <label>Assignment Marks (CO1–CO5 / Max 25)</label>
+              <input id="smAssign" type="number" step="0.5" min="0" max="25" value="20" />
+            </div>
+            <div>
+              <label>University SEE Marks (CO1–CO5 / Max 50)</label>
+              <input id="smSee" type="number" step="0.5" min="0" max="50" value="38" />
+            </div>
+          </div>
+
+          <!-- IA-1 Sub-questions (a, b, c) -->
+          <div style="font-size:0.8rem; font-weight:700; color:#0f766e; margin-bottom:6px;">
+            IA Test-1 Sub-Question Marks (CO1: Q1/2 [a+b+c = 20M], CO2: Q3/4 [a+b+c = 20M], CO3: Q5/6 [a+b = 10M])
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
+            <div><label>IA1 Q1/2 (a)</label><input id="sm_ia1_1a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1/2 (b)</label><input id="sm_ia1_1b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q1/2 (c)</label><input id="sm_ia1_1c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3/4 (a)</label><input id="sm_ia1_3a" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3/4 (b)</label><input id="sm_ia1_3b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q3/4 (c)</label><input id="sm_ia1_3c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5/6 (a)</label><input id="sm_ia1_5a" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA1 Q5/6 (b)</label><input id="sm_ia1_5b" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
+          </div>
+
+          <!-- IA-2 Sub-questions (a, b, c) -->
+          <div style="font-size:0.8rem; font-weight:700; color:#0f766e; margin-bottom:6px;">
+            IA Test-2 Sub-Question Marks (CO3: Q5/6 [a+b = 10M], CO4: Q1/2 [a+b+c = 20M], CO5: Q3/4 [a+b+c = 20M])
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:8px; margin-bottom:12px;">
+            <div><label>IA2 Q5/6 (a)</label><input id="sm_ia2_5a" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q5/6 (b)</label><input id="sm_ia2_5b" type="number" step="0.5" min="0" max="10" value="4" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1/2 (a)</label><input id="sm_ia2_1a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1/2 (b)</label><input id="sm_ia2_1b" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q1/2 (c)</label><input id="sm_ia2_1c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3/4 (a)</label><input id="sm_ia2_3a" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3/4 (b)</label><input id="sm_ia2_3b" type="number" step="0.5" min="0" max="10" value="6" oninput="updateLiveSubTotals()" /></div>
+            <div><label>IA2 Q3/4 (c)</label><input id="sm_ia2_3c" type="number" step="0.5" min="0" max="10" value="5" oninput="updateLiveSubTotals()" /></div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-top:1px solid #cbd5e1; padding-top:10px;">
+            <div id="liveCoTotalsBadge" style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#1e293b; font-weight:600;">
+              Auto-Computed CO Totals → CO1: 16/20 | CO2: 15/20 | CO3(IA1): 8/10 | CO3(IA2): 8/10 | CO4: 16/20 | CO5: 17/20
+            </div>
+            <button class="btn btn-primary" onclick="saveSubQuestionMarks()">💾 Save Sub-Question Marks &amp; Sync to CO–PO</button>
+          </div>
+        </div>
+
+        <table class="nba-table">
+          <thead>
+            <tr>
+              <th>USN</th>
+              <th>Student Name</th>
+              <th>Sem / Year</th>
+              <th>IA1 CO1<br/>(a+b+c)</th>
+              <th>IA1 CO2<br/>(a+b+c)</th>
+              <th>IA1 CO3<br/>(a+b)</th>
+              <th>IA2 CO3<br/>(a+b)</th>
+              <th>IA2 CO4<br/>(a+b+c)</th>
+              <th>IA2 CO5<br/>(a+b+c)</th>
+              <th>Assign<br/>(/25)</th>
+              <th>SEE<br/>(/50)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="subMarksLedgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -476,11 +687,13 @@
       const titles = {
         obe: ['APSCE NBA / NAAC CO–PO Attainment Calculator', 'Official Direct (CIE + SEE) & Indirect Attainment Engine (Tables 2, 3, 4 & 5)'],
         blooms: ['APSCE Official CIA Question Paper Generator', 'VTU 2025 Scheme DDCO (1BCS303) Syllabus-Driven Assessment Builder'],
-        scheme: ['VTU Scheme of Evaluation & Solution Rubric', 'Question-Wise Step-by-Step Evaluation Criteria & Mark Distribution (1BCS303)']
+        scheme: ['VTU Scheme of Evaluation & Solution Rubric', 'Question-Wise Step-by-Step Evaluation Criteria & Mark Distribution (1BCS303)'],
+        master: ['Student Master, Subject-Faculty Allocation & Sub-Question Marks', 'Semester & Year-Wise Student Registry + Sub-Question (a, b, c) CO Assessment Entry']
       };
       document.getElementById('pageTitle').textContent = titles[tab][0];
       document.getElementById('pageSub').textContent = titles[tab][1];
       if (tab === 'scheme') syncSchemeFromPaper();
+      if (tab === 'master') initMasterTab();
     }
 
     function goToSchemeTab() {
@@ -513,8 +726,51 @@
       }
     }
 
+    let allSubjects = [];
+    let allStudents = [];
+    let currentSubMarksRows = [];
+
+    async function loadSubjectsAndSyncSelectors() {
+      const res = await fetch('/api/subjects');
+      const data = await res.json();
+      allSubjects = data.subjects;
+
+      const obeSel = document.getElementById('obeSubjectSelector');
+      const smSel = document.getElementById('subMarksSubjectSelect');
+      const prevObe = obeSel.value || '1BCS303';
+      const prevSm = smSel.value || '1BCS303';
+
+      obeSel.innerHTML = '';
+      smSel.innerHTML = '';
+      allSubjects.forEach(s => {
+        const label = `${s.subject_code} — ${s.subject_name} (Sem ${s.semester}, ${s.academic_year})`;
+        obeSel.innerHTML += `<option value="${s.subject_code}">${label}</option>`;
+        smSel.innerHTML += `<option value="${s.subject_code}">${label}</option>`;
+      });
+
+      if (allSubjects.some(s => s.subject_code === prevObe)) obeSel.value = prevObe;
+      if (allSubjects.some(s => s.subject_code === prevSm)) smSel.value = prevSm;
+      updateActiveSubjectBanner();
+    }
+
+    function updateActiveSubjectBanner() {
+      const code = document.getElementById('obeSubjectSelector').value;
+      const sub = allSubjects.find(s => s.subject_code === code);
+      if (sub) {
+        document.getElementById('activeSubjectBanner').textContent =
+          `${sub.subject_code} — ${sub.subject_name} (Sem ${sub.semester}, ${sub.academic_year}) • Handled by: ${sub.faculty_name}`;
+      }
+    }
+
+    async function onObeSubjectChange() {
+      updateActiveSubjectBanner();
+      await loadRecords();
+    }
+
     async function loadRecords() {
-      const res = await fetch('/api/obe-records');
+      if (allSubjects.length === 0) await loadSubjectsAndSyncSelectors();
+      const code = document.getElementById('obeSubjectSelector').value || '1BCS303';
+      const res = await fetch(`/api/obe-records?subject_code=${encodeURIComponent(code)}`);
       const data = await res.json();
       cachedRecords = data.records;
       recalculateAll();
@@ -729,6 +985,29 @@
         see_m: Number(document.getElementById('inSee').value)
       };
       if (!payload.usn || !payload.name) return alert("Enter Student USN and Name.");
+      const activeCode = document.getElementById('obeSubjectSelector').value || '1BCS303';
+      await fetch('/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ usn: payload.usn, name: payload.name, semester: 'III', academic_year: '2026-27', section: 'A' })
+      });
+      await fetch('/api/submarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          subject_code: activeCode,
+          usn: payload.usn,
+          sub_json: {},
+          ia1_co1: payload.ia1_q1,
+          ia1_co2: payload.ia1_q3,
+          ia1_co3: payload.ia1_q5,
+          ia2_co3: payload.ia2_q5,
+          ia2_co4: payload.ia2_q1,
+          ia2_co5: payload.ia2_q3,
+          assign_m: payload.assign_m,
+          see_m: payload.see_m
+        })
+      });
       await fetch('/api/obe-records', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       loadRecords();
     }
@@ -987,6 +1266,254 @@
         btn.textContent = "✏️ Edit Scheme Rubrics";
         btn.style.background = "#ffffff";
         btn.style.color = "#1c1917";
+      }
+    }
+
+
+    // ============================================================
+    // TAB 04: STUDENT MASTER, SUBJECT-FACULTY & SUB-QUESTION MARKS
+    // ============================================================
+    async function initMasterTab() {
+      await loadSubjectsAndSyncSelectors();
+      renderSubjectsMaster();
+      await loadStudentsMaster();
+      await loadSubMarksTable();
+    }
+
+    function renderSubjectsMaster() {
+      const tbody = document.getElementById('subjectsMasterBody');
+      tbody.innerHTML = '';
+      allSubjects.forEach(s => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${s.subject_code}</strong></td>
+            <td class="left">${s.subject_name}</td>
+            <td>Sem ${s.semester}</td>
+            <td>${s.academic_year}</td>
+            <td class="left">${s.faculty_name}</td>
+            <td>
+              <button class="btn btn-outline btn-sm" onclick='editSubjectItem(${JSON.stringify(s)})'>Edit</button>
+              <button class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="deleteSubjectItem('${s.subject_code}')">Del</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    function editSubjectItem(s) {
+      document.getElementById('subCode').value = s.subject_code;
+      document.getElementById('subName').value = s.subject_name;
+      document.getElementById('subSem').value = s.semester;
+      document.getElementById('subYear').value = s.academic_year;
+      document.getElementById('subFaculty').value = s.faculty_name;
+    }
+
+    async function saveSubjectMaster() {
+      const payload = {
+        subject_code: document.getElementById('subCode').value.trim().toUpperCase(),
+        subject_name: document.getElementById('subName').value.trim(),
+        semester: document.getElementById('subSem').value,
+        academic_year: document.getElementById('subYear').value,
+        faculty_name: document.getElementById('subFaculty').value.trim()
+      };
+      if (!payload.subject_code || !payload.subject_name || !payload.faculty_name) {
+        return alert('Enter Subject Code, Subject Name, and Handling Faculty.');
+      }
+      await fetch('/api/subjects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('subCode').value = '';
+      document.getElementById('subName').value = '';
+      document.getElementById('subFaculty').value = '';
+      await loadSubjectsAndSyncSelectors();
+      renderSubjectsMaster();
+    }
+
+    async function deleteSubjectItem(code) {
+      await fetch(`/api/subjects/${encodeURIComponent(code)}`, { method: 'DELETE' });
+      await loadSubjectsAndSyncSelectors();
+      renderSubjectsMaster();
+    }
+
+    async function loadStudentsMaster() {
+      const res = await fetch('/api/students');
+      const data = await res.json();
+      allStudents = data.students;
+      renderStudentsMaster();
+
+      const stuSel = document.getElementById('smStudentSelect');
+      const prevUsn = stuSel.value;
+      stuSel.innerHTML = '';
+      allStudents.forEach(st => {
+        stuSel.innerHTML += `<option value="${st.usn}">${st.usn} — ${st.name} (Sem ${st.semester}, ${st.academic_year})</option>`;
+      });
+      if (allStudents.some(st => st.usn === prevUsn)) stuSel.value = prevUsn;
+    }
+
+    function renderStudentsMaster() {
+      const fy = document.getElementById('filterStuYear').value;
+      const fs = document.getElementById('filterStuSem').value;
+      const tbody = document.getElementById('studentsMasterBody');
+      tbody.innerHTML = '';
+      allStudents
+        .filter(st => (fy === 'ALL' || st.academic_year === fy) && (fs === 'ALL' || st.semester === fs))
+        .forEach(st => {
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${st.usn}</strong></td>
+              <td class="left">${st.name}</td>
+              <td>Sem ${st.semester}</td>
+              <td>${st.academic_year}</td>
+              <td>${st.section}</td>
+              <td>
+                <button class="btn btn-outline btn-sm" onclick='editStudentItem(${JSON.stringify(st)})'>Edit</button>
+                <button class="btn btn-outline btn-sm" style="color:#b91c1c;" onclick="deleteStudentItem('${st.usn}')">Del</button>
+              </td>
+            </tr>`;
+        });
+    }
+
+    function editStudentItem(st) {
+      document.getElementById('stuUsn').value = st.usn;
+      document.getElementById('stuName').value = st.name;
+      document.getElementById('stuSem').value = st.semester;
+      document.getElementById('stuYear').value = st.academic_year;
+      document.getElementById('stuSec').value = st.section;
+    }
+
+    async function saveStudentMaster() {
+      const payload = {
+        usn: document.getElementById('stuUsn').value.trim().toUpperCase(),
+        name: document.getElementById('stuName').value.trim(),
+        semester: document.getElementById('stuSem').value,
+        academic_year: document.getElementById('stuYear').value,
+        section: document.getElementById('stuSec').value.trim().toUpperCase() || 'A'
+      };
+      if (!payload.usn || !payload.name) return alert('Enter Student USN and Full Name.');
+      await fetch('/api/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      document.getElementById('stuUsn').value = '';
+      document.getElementById('stuName').value = '';
+      await loadStudentsMaster();
+      await loadSubMarksTable();
+    }
+
+    async function deleteStudentItem(usn) {
+      await fetch(`/api/students/${encodeURIComponent(usn)}`, { method: 'DELETE' });
+      await loadStudentsMaster();
+      await loadSubMarksTable();
+    }
+
+    function getSubInputValues() {
+      const keys = [
+        'ia1_1a','ia1_1b','ia1_1c','ia1_3a','ia1_3b','ia1_3c','ia1_5a','ia1_5b',
+        'ia2_5a','ia2_5b','ia2_1a','ia2_1b','ia2_1c','ia2_3a','ia2_3b','ia2_3c'
+      ];
+      const vals = {};
+      keys.forEach(k => { vals[k] = Number(document.getElementById('sm_' + k).value || 0); });
+      const totals = {
+        ia1_co1: +(vals.ia1_1a + vals.ia1_1b + vals.ia1_1c).toFixed(2),
+        ia1_co2: +(vals.ia1_3a + vals.ia1_3b + vals.ia1_3c).toFixed(2),
+        ia1_co3: +(vals.ia1_5a + vals.ia1_5b).toFixed(2),
+        ia2_co3: +(vals.ia2_5a + vals.ia2_5b).toFixed(2),
+        ia2_co4: +(vals.ia2_1a + vals.ia2_1b + vals.ia2_1c).toFixed(2),
+        ia2_co5: +(vals.ia2_3a + vals.ia2_3b + vals.ia2_3c).toFixed(2)
+      };
+      return { vals, totals };
+    }
+
+    function updateLiveSubTotals() {
+      const { totals } = getSubInputValues();
+      document.getElementById('liveCoTotalsBadge').textContent =
+        `Auto-Computed CO Totals → CO1: ${totals.ia1_co1}/20 | CO2: ${totals.ia1_co2}/20 | CO3(IA1): ${totals.ia1_co3}/10 | CO3(IA2): ${totals.ia2_co3}/10 | CO4: ${totals.ia2_co4}/20 | CO5: ${totals.ia2_co5}/20`;
+    }
+
+    async function loadSubMarksTable() {
+      const code = document.getElementById('subMarksSubjectSelect').value || '1BCS303';
+      const res = await fetch(`/api/submarks/${encodeURIComponent(code)}`);
+      const data = await res.json();
+      currentSubMarksRows = data.rows;
+
+      const tbody = document.getElementById('subMarksLedgerBody');
+      tbody.innerHTML = '';
+      currentSubMarksRows.forEach(r => {
+        const s = r.sub_json || {};
+        const fmt3 = (a, b, c, tot) => tot !== null && tot !== undefined
+          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#57534e;">(${a ?? 0}+${b ?? 0}+${c ?? 0})</span>`
+          : '<span style="color:#9ca3af;">—</span>';
+        const fmt2 = (a, b, tot) => tot !== null && tot !== undefined
+          ? `<strong>${tot}</strong> <span style="font-size:0.72rem; color:#57534e;">(${a ?? 0}+${b ?? 0})</span>`
+          : '<span style="color:#9ca3af;">—</span>';
+
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${r.usn}</strong></td>
+            <td class="left">${r.name}</td>
+            <td>Sem ${r.semester} (${r.academic_year})</td>
+            <td>${fmt3(s.ia1_1a, s.ia1_1b, s.ia1_1c, r.ia1_co1)}</td>
+            <td>${fmt3(s.ia1_3a, s.ia1_3b, s.ia1_3c, r.ia1_co2)}</td>
+            <td>${fmt2(s.ia1_5a, s.ia1_5b, r.ia1_co3)}</td>
+            <td>${fmt2(s.ia2_5a, s.ia2_5b, r.ia2_co3)}</td>
+            <td>${fmt3(s.ia2_1a, s.ia2_1b, s.ia2_1c, r.ia2_co4)}</td>
+            <td>${fmt3(s.ia2_3a, s.ia2_3b, s.ia2_3c, r.ia2_co5)}</td>
+            <td>${r.assign_m ?? '—'}</td>
+            <td>${r.see_m ?? '—'}</td>
+            <td><button class="btn btn-outline btn-sm" onclick="selectStudentForSubMarks('${r.usn}')">Enter / Edit</button></td>
+          </tr>`;
+      });
+      populateSubMarksForm();
+    }
+
+    function selectStudentForSubMarks(usn) {
+      document.getElementById('smStudentSelect').value = usn;
+      populateSubMarksForm();
+      document.getElementById('sm_ia1_1a').focus();
+    }
+
+    function populateSubMarksForm() {
+      const usn = document.getElementById('smStudentSelect').value;
+      const row = currentSubMarksRows.find(r => r.usn === usn);
+      const keys = [
+        'ia1_1a','ia1_1b','ia1_1c','ia1_3a','ia1_3b','ia1_3c','ia1_5a','ia1_5b',
+        'ia2_5a','ia2_5b','ia2_1a','ia2_1b','ia2_1c','ia2_3a','ia2_3b','ia2_3c'
+      ];
+      if (row && row.sub_json && Object.keys(row.sub_json).length > 0) {
+        keys.forEach(k => { document.getElementById('sm_' + k).value = row.sub_json[k] ?? 0; });
+        document.getElementById('smAssign').value = row.assign_m ?? 0;
+        document.getElementById('smSee').value = row.see_m ?? 0;
+      } else {
+        keys.forEach(k => { document.getElementById('sm_' + k).value = 0; });
+        document.getElementById('smAssign').value = 0;
+        document.getElementById('smSee').value = 0;
+      }
+      updateLiveSubTotals();
+    }
+
+    async function saveSubQuestionMarks() {
+      const subject_code = document.getElementById('subMarksSubjectSelect').value;
+      const usn = document.getElementById('smStudentSelect').value;
+      if (!subject_code || !usn) return alert('Select both a Subject and a Student.');
+      const { vals, totals } = getSubInputValues();
+      const payload = {
+        subject_code,
+        usn,
+        sub_json: vals,
+        ...totals,
+        assign_m: Number(document.getElementById('smAssign').value || 0),
+        see_m: Number(document.getElementById('smSee').value || 0)
+      };
+      await fetch('/api/submarks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      await loadSubMarksTable();
+      if (document.getElementById('obeSubjectSelector').value === subject_code) {
+        await loadRecords();
       }
     }
 
